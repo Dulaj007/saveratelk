@@ -42,11 +42,12 @@ published anywhere on the site, so no "leasing" records are produced.
 """
 
 import re
+
 from bs4 import BeautifulSoup
 
 from lib.http import fetch
-from lib.robots import is_allowed
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "ndb"
 RATES_URL = "https://www.ndbbank.com/rates/interest-rates-on-deposits"

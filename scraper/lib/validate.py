@@ -14,7 +14,6 @@ to accommodate unusual but valid promotional rates.
 """
 
 import logging
-from typing import Optional
 
 from config import RATE_BOUNDS
 from lib.models import RateRecord

@@ -43,11 +43,12 @@ distinctive row/column content that survives a page reshuffle:
 """
 
 import re
+
 from bs4 import BeautifulSoup
 
 from lib.http import fetch
-from lib.robots import is_allowed
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "commercial"
 RATES_URL = "https://www.combank.lk/rates-tariff"

@@ -39,11 +39,12 @@ uniformly across all karatage tiers above it.
 """
 
 import re
+
 from bs4 import BeautifulSoup
 
 from lib.http import fetch
-from lib.robots import is_allowed
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "seylan"
 RATES_URL = "https://www.seylan.lk/interest-rates"
@@ -268,7 +269,7 @@ def _parse_pawning_table(table) -> list[RateRecord]:
         if "interest rate" not in cells[0].get_text(strip=True).lower():
             continue
 
-        for column_label, cell in zip(column_labels, cells[1:]):
+        for column_label, cell in zip(column_labels, cells[1:], strict=False):
             rate_match = _RATE_PATTERN.search(cell.get_text(strip=True))
             if not rate_match:
                 continue

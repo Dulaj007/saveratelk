@@ -30,15 +30,15 @@ import re
 import time
 
 import requests
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from webdriver_manager.chrome import ChromeDriverManager
 from bs4 import BeautifulSoup
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
 
-from config import USER_AGENT, REQUEST_TIMEOUT, SELENIUM_HEADLESS
-from lib.robots import is_allowed
+from config import REQUEST_TIMEOUT, SELENIUM_HEADLESS, USER_AGENT
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "sampath"
 FD_PAGE_URL = "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"

@@ -15,9 +15,10 @@ Expects the same DATABASE_URL environment variable as config.py.
 Run this once on a fresh database before the first scraper run.
 """
 
+import logging
 import os
 import sys
-import logging
+
 import psycopg2
 
 from config import DATABASE_URL
@@ -42,7 +43,7 @@ def read_sql(path: str) -> str:
     Returns:
         The SQL text as a string.
     """
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         return f.read()
 
 

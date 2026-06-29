@@ -12,11 +12,12 @@ Uses Python's built-in urllib.robotparser so no extra dependency is needed.
 """
 
 import logging
-import requests
 from urllib.parse import urlparse
 from urllib.robotparser import RobotFileParser
 
-from config import USER_AGENT, REQUEST_TIMEOUT
+import requests
+
+from config import REQUEST_TIMEOUT, USER_AGENT
 
 logger = logging.getLogger(__name__)
 

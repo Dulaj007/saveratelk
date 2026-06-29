@@ -12,8 +12,17 @@ function that returns list[RateRecord], then add it here.
 """
 
 from banks import (
-    hnb, commercial, boc, seylan, nsb, panasia, ndb, nationstrust,
-    peoples, dfcc, sampath,
+    boc,
+    commercial,
+    dfcc,
+    hnb,
+    nationstrust,
+    ndb,
+    nsb,
+    panasia,
+    peoples,
+    sampath,
+    seylan,
 )
 
 SCRAPERS: dict = {

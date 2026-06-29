@@ -9,13 +9,12 @@ about the internal logic of each bank module.
 """
 
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
-from typing import Optional
+from datetime import UTC, date, datetime
 
 
 def _utcnow() -> datetime:
     """Return the current time as a timezone-aware UTC datetime."""
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 @dataclass
@@ -43,10 +42,10 @@ class RateRecord:
     product_type:          str
     interest_rate:         float
     source_url:            str
-    tenure_months:         Optional[int]   = None
-    annual_effective_rate: Optional[float] = None
-    min_deposit:           Optional[float] = None
-    interest_payment:      Optional[str]   = None
-    notes:                 Optional[str]   = None
+    tenure_months:         int | None   = None
+    annual_effective_rate: float | None = None
+    min_deposit:           float | None = None
+    interest_payment:      str | None   = None
+    notes:                 str | None   = None
     scraped_at:            datetime        = field(default_factory=_utcnow)
-    effective_date:        Optional[date]  = None
+    effective_date:        date | None  = None

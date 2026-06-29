@@ -35,11 +35,12 @@ sitting alongside, not a duplicate of, the standard "Personal Loans" row.
 """
 
 import re
+
 from bs4 import BeautifulSoup
 
 from lib.http import fetch
-from lib.robots import is_allowed
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "peoples"
 RATES_URL = "https://www.peoplesbank.lk/interest-rates/"
