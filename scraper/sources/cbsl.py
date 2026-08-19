@@ -37,7 +37,7 @@ statistic, so there is nothing reliable to scrape for that indicator yet.
 
 import io
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import openpyxl
 from bs4 import BeautifulSoup
@@ -103,102 +103,39 @@ def _all_rows(xlsx_bytes: bytes) -> list[tuple[str, float | None, float, float]]
     return rows
 
 
-def _latest_row(xlsx_bytes: bytes) -> tuple[str, float | None, float, float] | None:
-    """Return the most recent (period, policy_rate, awdr, awfdr), or None if the sheet has no data row."""
-    rows = _all_rows(xlsx_bytes)
-    return rows[-1] if rows else None
-
-
 def _period_to_date(period: str) -> datetime:
+    """The first day of a period like "April 2024"."""
+    return datetime.strptime(period, _PERIOD_FORMAT).replace(tzinfo=UTC)
+
+
+def read_series() -> tuple[str, list[tuple[str, float | None, float, float]]]:
     """
-    Parse a CBSL period string (e.g. "April 2024") into a UTC datetime
-    anchored to the first of that month, used as the synthetic scraped_at
-    for backfilled historical rows. They need *some* date so
-    getLatestBenchmarks()'s "most recent scraped_at wins" ordering still
-    sorts them chronologically against each other and behind whatever a
-    regular collect() run stores for the current month.
+    Download the spreadsheet of the Central Bank.
+
+    Returns:
+        Its address and all (period, policy_rate, awdr, awfdr) rows, oldest first. The list is
+        empty if the site does not allow the download or the link is gone.
     """
-    return datetime.strptime(period, _PERIOD_FORMAT).replace(tzinfo=timezone.utc)
+    if not is_allowed(STATISTICS_PAGE_URL):
+        return "", []
+    url = _find_monthly_interest_rates_url()
+    if url is None or not is_allowed(url):
+        return "", []
+    return url, _all_rows(fetch(url).content)
 
 
 def collect() -> int:
     """
-    Fetch CBSL's monthly interest rates spreadsheet and store the latest
-    AWDR, AWFDR, and policy rate values into cbsl_benchmarks.
+    Store every month that is not in the database yet. The first run therefore loads the whole
+    history, later runs only add a row when the Central Bank has published a new month.
 
     Returns:
-        The number of indicator rows inserted (0 if the page is disallowed
-        by robots.txt, the download link can't be found, or no data row is
-        present in the spreadsheet).
+        The number of months in the spreadsheet, so 0 always means that something is wrong.
     """
-    if not is_allowed(STATISTICS_PAGE_URL):
-        return 0
-
-    xlsx_url = _find_monthly_interest_rates_url()
-    if xlsx_url is None or not is_allowed(xlsx_url):
-        return 0
-
-    response = fetch(xlsx_url)
-    latest = _latest_row(response.content)
-    if latest is None:
-        return 0
-
-    period, policy_rate, awdr, awfdr = latest
-    scraped_at = datetime.now(timezone.utc)
-
-    insert_cbsl("awdr", awdr, period, xlsx_url, scraped_at)
-    insert_cbsl("awfdr", awfdr, period, xlsx_url, scraped_at)
-    count = 2
-
-    if policy_rate is not None:
-        insert_cbsl("policy_rate", float(policy_rate), period, xlsx_url, scraped_at)
-        count += 1
-
-    return count
-
-
-def backfill() -> int:
-    """
-    One-time historical load: store every month CBSL's spreadsheet has data
-    for (years deep), not just the latest. Run manually via
-    backfill_cbsl_history.py. collect() (the regular 6-hourly run) only
-    ever stores the latest month, so this is what gives the AWFDR/AWDR
-    charts real multi-year depth instead of however many days the regular
-    scrape has happened to run for.
-
-    Idempotent: skips any (indicator, period) pair already in
-    cbsl_benchmarks, so re-running this (or running it after collect() has
-    already stored the current month) never creates duplicate rows.
-
-    Returns:
-        The number of indicator rows actually inserted.
-    """
-    if not is_allowed(STATISTICS_PAGE_URL):
-        return 0
-
-    xlsx_url = _find_monthly_interest_rates_url()
-    if xlsx_url is None or not is_allowed(xlsx_url):
-        return 0
-
-    response = fetch(xlsx_url)
-    rows = _all_rows(response.content)
-
-    already_awdr  = existing_cbsl_periods("awdr")
-    already_awfdr = existing_cbsl_periods("awfdr")
-    already_policy = existing_cbsl_periods("policy_rate")
-
-    count = 0
+    url, rows = read_series()
+    known = {indicator: existing_cbsl_periods(indicator) for indicator in ("policy_rate", "awdr", "awfdr")}
     for period, policy_rate, awdr, awfdr in rows:
-        scraped_at = _period_to_date(period)
-
-        if period not in already_awdr:
-            insert_cbsl("awdr", awdr, period, xlsx_url, scraped_at)
-            count += 1
-        if period not in already_awfdr:
-            insert_cbsl("awfdr", awfdr, period, xlsx_url, scraped_at)
-            count += 1
-        if policy_rate is not None and period not in already_policy:
-            insert_cbsl("policy_rate", float(policy_rate), period, xlsx_url, scraped_at)
-            count += 1
-
-    return count
+        for indicator, value in (("policy_rate", policy_rate), ("awdr", awdr), ("awfdr", awfdr)):
+            if value is not None and period not in known[indicator]:
+                insert_cbsl(indicator, float(value), period, url, _period_to_date(period))
+    return len(rows)
