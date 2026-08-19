@@ -6,23 +6,25 @@ Database connection and write helpers for the SaveRateLK scraper.
 Provides a single persistent connection (get_connection) and the insert/
 lookup helpers used by the orchestrator and the retry job:
 
-  insert_rate()          – writes a validated RateRecord into the rates table.
+  insert_rates()         – writes the validated rates of one bank in one step.
   insert_cbsl()           – writes a CBSL benchmark value.
   insert_scrape_run()     – writes an operational log row for monitoring.
   get_bank_id/get_bank_code – look up a bank by code or by id, in either direction.
   *_pending_retry / get_due_retries – manage the one-shot retry queue
       (see db/schema.sql's pending_retries table for the retry policy).
 
-All inserts are committed immediately so a crash mid-run does not roll back
-already-stored records. The connection is opened lazily on first use and
+Every bank is committed on its own, so a crash during a run keeps the banks
+that were already stored. A statement that fails is rolled back, otherwise
+Postgres would refuse everything after it. The connection is opened lazily on first use and
 reused for the lifetime of the scrape process.
 """
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import psycopg2
+from psycopg2.extensions import TRANSACTION_STATUS_INERROR
 from psycopg2.extensions import connection as PgConnection
 
 from config import DATABASE_URL
@@ -43,9 +45,12 @@ def normalize_dsn(dsn: str) -> str:
     present on a fresh machine (e.g. a GitHub Actions runner) and fails
     with a confusing OperationalError. require encrypts the connection
     without needing a certificate file on disk, which is enough here
-    since the endpoint itself is already trusted.
+    since the endpoint itself is already trusted. A database on this
+    computer has no certificate at all, so its address stays as it is.
     """
     parts = urlsplit(dsn)
+    if parts.hostname in ("localhost", "127.0.0.1"):
+        return dsn
     query = dict(parse_qsl(parts.query))
     query["sslmode"] = "require"
     return urlunsplit(parts._replace(query=urlencode(query)))
@@ -62,18 +67,23 @@ def get_connection() -> PgConnection:
         An open psycopg2 connection to the configured PostgreSQL database.
     """
     global _conn
+    if not DATABASE_URL:
+        raise RuntimeError("DATABASE_URL is not set. Copy .env.example to .env and fill in your connection string.")
     if _conn is None or _conn.closed:
         _conn = psycopg2.connect(normalize_dsn(DATABASE_URL))
         logger.info("Opened database connection.")
+    elif _conn.info.transaction_status == TRANSACTION_STATUS_INERROR:
+        _conn.rollback()
     return _conn
 
 
-def insert_rate(record: RateRecord, bank_id: int) -> None:
+def insert_rates(records: list[RateRecord], bank_id: int) -> None:
     """
-    Insert a single validated RateRecord into the rates table.
+    Store all rates of one bank together. Either every row is saved or none,
+    so a lost connection never leaves a bank with half of its rates.
 
     Args:
-        record  – A RateRecord that has already passed validate().
+        records – RateRecords that have already passed validate().
         bank_id – The integer PK of the corresponding row in the banks table.
     """
     sql = """
@@ -87,7 +97,7 @@ def insert_rate(record: RateRecord, bank_id: int) -> None:
     """
     conn = get_connection()
     with conn.cursor() as cur:
-        cur.execute(sql, (
+        cur.executemany(sql, [(
             bank_id,
             record.product_type,
             record.tenure_months,
@@ -99,7 +109,7 @@ def insert_rate(record: RateRecord, bank_id: int) -> None:
             record.source_url,
             record.scraped_at,
             record.effective_date,
-        ))
+        ) for record in records])
     conn.commit()
 
 
@@ -121,7 +131,7 @@ def insert_cbsl(
         scraped_at – Collection timestamp; defaults to UTC now if omitted.
     """
     if scraped_at is None:
-        scraped_at = datetime.now(timezone.utc)
+        scraped_at = datetime.now(UTC)
 
     sql = """
         INSERT INTO cbsl_benchmarks (indicator, value, period, source_url, scraped_at)
@@ -135,12 +145,8 @@ def insert_cbsl(
 
 def existing_cbsl_periods(indicator: str) -> set[str]:
     """
-    Return every distinct, non-null `period` already stored for `indicator`.
-
-    Used by the CBSL historical backfill to skip periods it has already
-    inserted, so re-running the backfill (or running it after a regular
-    collect() has already stored the latest month) never creates duplicate
-    rows for the same indicator/period pair.
+    Return the months already stored for `indicator`, so that each month is
+    only stored once.
     """
     conn = get_connection()
     with conn.cursor() as cur:
