@@ -17,6 +17,7 @@ import logging
 
 from config import RATE_BOUNDS
 from lib.models import RateRecord
+from lib.normalize import normalize
 
 logger = logging.getLogger(__name__)
 
@@ -28,7 +29,7 @@ def validate(record: RateRecord) -> bool:
     Validation rules:
       - product_type must be one of the recognised types in RATE_BOUNDS.
       - interest_rate must fall within the inclusive [min, max] for that type.
-      - tenure_months, if set, must be a positive integer.
+      - tenure_months, if set, must be between 1 month and 40 years.
       - annual_effective_rate, if set, must also be within the same bounds.
 
     Logs a warning with full record detail for every rejected record so the
@@ -69,9 +70,9 @@ def validate(record: RateRecord) -> bool:
             )
             return False
 
-    if record.tenure_months is not None and record.tenure_months <= 0:
+    if record.tenure_months is not None and not 0 < record.tenure_months <= 480:
         logger.warning(
-            "REJECTED non-positive tenure_months=%d for bank=%s",
+            "REJECTED tenure_months=%d for bank=%s",
             record.tenure_months, record.bank_code,
         )
         return False
@@ -81,7 +82,7 @@ def validate(record: RateRecord) -> bool:
 
 def filter_valid(records: list[RateRecord]) -> tuple[list[RateRecord], int]:
     """
-    Apply validate() to each record in records and return passing records
+    Normalize and validate each record, and return the passing records
     along with the count of rejected ones.
 
     Args:
@@ -92,7 +93,7 @@ def filter_valid(records: list[RateRecord]) -> tuple[list[RateRecord], int]:
     """
     valid = []
     rejected = 0
-    for record in records:
+    for record in map(normalize, records):
         if validate(record):
             valid.append(record)
         else:

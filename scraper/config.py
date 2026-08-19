@@ -26,11 +26,8 @@ load_dotenv()
 # Neon's connection string already carries sslmode=require.
 # =============================================================================
 
+# Only needed to store rates. `python main.py --dry-run` works without it.
 DATABASE_URL = os.getenv("DATABASE_URL")
-if not DATABASE_URL:
-    raise RuntimeError(
-        "DATABASE_URL is not set. Copy .env.example to .env and fill in your Neon connection string."
-    )
 
 
 # =============================================================================
@@ -38,7 +35,7 @@ if not DATABASE_URL:
 # =============================================================================
 
 # Identifies the scraper honestly to bank servers and gives a contact point.
-USER_AGENT = "SaveRateLK rate tracker (https://saveratelk.cloud; contact@saveratelk.cloud)"
+USER_AGENT = "SaveRateLK rate tracker (+https://github.com/Dulaj007/saveratelk)"
 
 # Seconds to wait for a response before aborting.
 REQUEST_TIMEOUT = 20
@@ -64,7 +61,7 @@ RETRY_BACKOFF = 5
 RATE_BOUNDS = {
     "fd":             (0.0, 35.0),   # fixed deposit interest rate %
     "savings":        (0.0, 35.0),   # savings account interest rate %
-    "card":           (0.0, 60.0),   # credit card rate % (higher ceiling)
+    "card":           (6.0, 60.0),   # credit card rate % a year (see lib/normalize.py)
     "profit":         (0.0, 35.0),   # Islamic profit-sharing rate %
     "housing_loan":   (5.0, 30.0),   # housing loan interest rate %
     "personal_loan":  (5.0, 40.0),   # personal loan interest rate %
