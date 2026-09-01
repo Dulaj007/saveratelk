@@ -53,6 +53,17 @@ def _parse_amount(text: str) -> float | None:
     return float(match.group(0).replace(",", ""))
 
 
+def _notes(details: str, rate_text: str, product_type: str) -> str | None:
+    """
+    Name of a savings account, with the upper end if the bank gives a range
+    ("7.50-8.00"). Fixed deposits only get a note if not everybody can open them.
+    """
+    if product_type == "fd":
+        return "For retirement benefits" if "retirement" in details.lower() else None
+    numbers = [float(number) for number in re.findall(r"\d+(?:\.\d+)?", rate_text)]
+    return f"{details}, up to {numbers[-1]:g}%" if len(numbers) > 1 else details
+
+
 def _candidate_tables(soup: BeautifulSoup):
     """
     Yield deposit-rate tables, excluding the National Savings Certificates
@@ -116,7 +127,7 @@ def _parse_rows(table, product_type: str) -> list[RateRecord]:
             annual_effective_rate=aer,
             min_deposit=_parse_amount(min_dep),
             interest_payment=_PAYMENT_MAP.get(payment, payment or None),
-            notes=details if product_type == "savings" else None,
+            notes=_notes(details, rate_text, product_type),
         ))
     return records
 
