@@ -1,0 +1,124 @@
+{
+ "data": [
+  {
+   "subCategories": [
+    {
+     "divisions": [
+      {
+       "en": {
+        "title": "HNB Savings +"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Deposit Slab (Rs.)\",\"Interest Rate for Customers\",\"Effective Annual Rate\"],\"rows\":[[\"00 - 4,999.99\",\"0.0%\",\"-\"],[\"5,000 - 49,999.99\",\"2.00%\",\"2.02%\"],[\"50,000 - 499,999.99\",\" 3.00%\",\"3.04%\"],[\"500,000 - 999,999.99\",\"4.50%\",\"4.59%\"],[\"1,000,000 and above\",\" 5.50%\",\"5.64%\"]]}"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "divisions": [
+      {
+       "en": {
+        "title": "Fixed Deposits",
+        "description": "The minimum deposit requirement to open an HNB Fixed Deposit is LKR 25,000"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Period\",\"Monthly\",\"Quarterly\",\"Semi Annually\",\"Annually\",\"Maturity\",\"Annual Effective Rate\"],\"rows\":[[\"1 Month\",\"-\",\"-\",\"-\",\"- \",\"8.00%\",\"8.30%\"],[\"3 Months\",\"-\",\"-\",\"-\",\"-\",\"9.00%\",\"9.31%\"],[\"6 Months\",\"-\",\"-\",\"-\",\"-\",\"9.75%\",\"9.99%\"],[\"12 Months\",\"9.55%\",\"-\",\"-\",\"-\",\"10.00%\",\"10.00%\"],[\"24 Months\",\"10.8%\",\"-\",\"-\",\"11.35%\",\"12.00%\",\"11.35%\"],[\"36 Months\",\"9.55%\",\"-\",\"9.75%\",\"9.95%\",\"11.00%\",\"9.95%\"],[\"48 Months\",\"9.15%\",\"9.20%\",\"9.35%\",\"9.55%\",\"11.00%\",\"9.55%\"],[\"60 Months\",\"10.05%\",\"10.15%\",\"10.25%\",\"10.55%\",\"13.00%\",\"10.55%\"]]}"
+        }
+       ]
+      },
+      {
+       "en": {
+        "title": "Special Fixed Deposits"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Period\",\"Rate\",\"Annual Effective Rate (AER)\",\"Special Comments\"],\"rows\":[[\"4 Months\",\"11.00%\",\"11.41%\",\"Non Renewable\"],[\"9 Months\",\"11.00%\",\"11.15%\",\"Non Renewable\"],[\"15 Months\",\"12.00%\",\"11.83%\",\"Non Renewable\"],[\"18 Months\",\"12.00%\",\"11.67%\",\"Non Renewable\"]]}"
+        }
+       ]
+      },
+      {
+       "en": {
+        "title": "Senior Citizen Fixed Deposits ",
+        "description": "Minimum deposit of LKR 200,000/- is required"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Period\",\"Monthly\",\"Maturity\",\"AER\"],\"rows\":[[\"12 Months\",\"10.05%\",\"10.50%\",\"10.50%\"]]}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subCategories": [
+    {
+     "divisions": [
+      {
+       "en": {
+        "title": "Personal Loan",
+        "description": "(Vehicle Loan / Debt Consolidation Loan / Emergency Treatments Loan / To purchase Solar Power System)"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Type\",\"Tenor\",\"For Salary Smart/ HNB Youth Customers Only\",\"Without salary remittances (S/O) salary remittances, Not categorized under \\\"Salary Smart\\\" & Business Clients\"],\"rows\":[[\"Fixed\",\"Up to 3 Years\",\"15.00%\",\"16.50%\"],[\"Fixed\",\"4 - 5 Years\",\"15.50%\",\" 17.50%\"],[\"Fixed\",\"6 - 7 Years\",\"16.50%\",\" 18.50%\"],[\"Floating\",\"3 Years\",\" AWPLR + 2.50%\",\" AWPLR + 3.00%\"],[\"Floating\",\"5 Years\",\"AWPLR + 2.75%\",\"AWPLR + 3.25%\"],[\"Floating\",\"7 Years\",\"AWPLR + 3.00%\",\" AWPLR + 3.50%\"],[\"Fixed Cum Floating\",\"\",\"3 / 5 Years fixed followed by AWPLR + 3.00%\",\"3 / 5 Years fixed followed by AWPLR + 3.25%\"]]}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subCategories": [
+    {
+     "divisions": [
+      {
+       "en": {
+        "title": "Pawning"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Facility Amount(LKR)\",\"Interest Rate\"],\"rows\":[[\"All pawning facilities below Rs. 1 Mn\",\"15.00%\"],[\"All pawning facilities above Rs. 1 Mn\",\"14.75%\"]]}"
+        }
+       ]
+      },
+      {
+       "en": {
+        "title": "Pawning"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Karatage \",\"Scale of Advance (LKR)\"],\"rows\":[[\"24 KT Gold\",\"230,000/-\"],[\"22 KT Gold\",\"210,000/-\"]]}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "subCategories": [
+    {
+     "divisions": [
+      {
+       "en": {
+        "title": "Money Market Savings",
+        "description": "Minimum initial deposit amount is Rs. 500,000/-"
+       },
+       "tableData": [
+        {
+         "en": "{\"columns\":[\"Savings Accounts Types\",\"Rate\",\"Effective Annual Rate\"],\"rows\":[[\"Money Market Savings Account\",\"7.50%\",\" 7.76%\"]]}"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
