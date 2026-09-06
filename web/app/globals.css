@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/*
+ * Every kind of product has the colours of a Sri Lankan banknote. The attribute is set on the
+ * page, everything below only uses the variables.
+ *   ink      text, lines and solid marks
+ *   a, b, c  the three tints that run into each other on a note
+ *   paper    the page
+ */
+:root,
+[data-note="green"] {
+  --ink: #0e4433;
+  --ink-soft: #47665a;
+  --a: #cfe7d3;
+  --b: #f3edc6;
+  --c: #f5d8cd;
+  --paper: #f3f7f1;
+  --rule: #c3d5c8;
+}
+[data-note="blue"] {
+  --ink: #123f6e;
+  --ink-soft: #4a637d;
+  --a: #cbe0f3;
+  --b: #d9f0e2;
+  --c: #f1dcea;
+  --paper: #f2f6fa;
+  --rule: #bfd0e0;
+}
+[data-note="orange"] {
+  --ink: #7c3108;
+  --ink-soft: #7d5c49;
+  --a: #f9d9b8;
+  --b: #f7efc2;
+  --c: #f3cfcb;
+  --paper: #fbf5ef;
+  --rule: #e4ccb9;
+}
+[data-note="purple"] {
+  --ink: #4a2466;
+  --ink-soft: #6a5878;
+  --a: #e2d3f0;
+  --b: #f6dbe2;
+  --c: #d6e2f5;
+  --paper: #f7f4fa;
+  --rule: #d5c7e0;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-tint: var(--a);
+  --color-paper: var(--paper);
+  --color-rule: var(--rule);
+  --color-text: #15201b;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
+  --font-note: var(--font-engraved), "Bodoni 72", Didot, serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2.5rem);
+  }
+
+  /* Engraved numbers and titles */
+  .engraved {
+    font-family: var(--font-note);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* The three tints of a note, printed over each other */
+  .iris {
+    background: linear-gradient(100deg, var(--a), var(--b) 48%, var(--c));
+  }
+
+  /* A band of engraved lines in the colour of the note, from public/pattern */
+  .band {
+    height: 28px;
+    background: var(--ink);
+    mask: url("/pattern/band.svg") repeat-x center / auto 28px;
+  }
+
+  .link {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+    text-underline-offset: 3px;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Tables of rates */
+  .rates {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  .rates th {
+    padding: 0.5rem 0.75rem;
+    text-align: right;
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .rates td {
+    padding: 0.625rem 0.75rem;
+    text-align: right;
+    border-top: 1px solid var(--rule);
+  }
+  .rates :is(th, td):first-child {
+    position: sticky;
+    left: 0;
+    min-width: 9rem;
+    padding-left: 0;
+    text-align: left;
+    background: var(--paper);
+  }
+  .rates :is(th, td):last-child {
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
