@@ -56,3 +56,5 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      # Without a database the site is built with the sample rates
+      - run: npm run build
