@@ -32,7 +32,10 @@ describe("reading the database", () => {
     // The old scraper stored runs without a single rate as "ok"
     await run("hnb", "2026-08-04", 0);
     await run("boc", "2026-07-15", 1, [[12, 8]]);
+    await run("commercial", "2026-07-20", 1);
     await db.exec(`
+      INSERT INTO rates (bank_id, product_type, interest_rate, source_url, scraped_at)
+        SELECT id, 'card', 2.33, 'https://example.com', '2026-07-20 00:00:30Z' FROM banks WHERE code = 'commercial';
       INSERT INTO cbsl_benchmarks (indicator, value, period, source_url, scraped_at) VALUES
         ('awfdr', 8.1, 'April 2026', 'https://example.com', '2026-06-01'),
         ('awfdr', 8.4, 'October 2026', 'https://example.com', '2026-10-01'),
@@ -40,8 +43,12 @@ describe("reading the database", () => {
     data = await readAll((sql) => db.query(sql));
   }, 60_000);
 
+  it("turns old monthly card rates into yearly ones", () => {
+    expect(data.rates.find((rate) => rate.product === "card")).toMatchObject({ bank: "commercial", rate: 27.96 });
+  });
+
   it("only has the rates of the last run that found something", () => {
-    expect(data.rates.map((rate) => [rate.bank, rate.months, rate.rate])).toEqual([["boc", 12, 8], ["hnb", 12, 10]]);
+    expect(data.rates.filter((rate) => rate.product === "fd").map((rate) => [rate.bank, rate.months, rate.rate])).toEqual([["boc", 12, 8], ["hnb", 12, 10]]);
   });
 
   it("marks banks that were not read for a while", () => {
