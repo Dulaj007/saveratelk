@@ -55,7 +55,8 @@ Some rules that keep the numbers right:
 - A page without any rates counts as a failure. It mostly means that the bank has a new layout.
 - A bank that could not be read for a week is not compared any more. Its page shows the last known rates and their date.
 - The scraper says who it is, waits between two pages and respects `robots.txt` and refusals. **Commercial Bank and Pan Asia
-  Bank currently turn programs away**, so their rates are old. The same is true for the averages of the Central Bank.
+  Bank currently turn programs away, and Seylan Bank does so on the servers of GitHub**, so their rates are old. The same is
+  true for the averages of the Central Bank.
 
 ## Run it on your computer
 
