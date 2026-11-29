@@ -193,7 +193,7 @@ function Split({ amount, banks }: { amount: number; banks: { code: string; rate:
   const enough = parts.length <= banks.length;
   return (
     <section className="wrap mt-16">
-      <div className="grid gap-x-12 gap-y-6 rounded-sm bg-ink p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.4fr]">
+      <div className="grid gap-x-12 gap-y-6 rounded-sm bg-slab p-6 text-white sm:p-10 lg:grid-cols-[1fr_1.4fr]">
         <div>
           <h2 className="engraved text-3xl">Not all of this is insured</h2>
           <p className="mt-3 max-w-prose text-white/85">

@@ -10,7 +10,7 @@ export default function ErrorPage({ reset }: { error: Error; reset: () => void }
         <p className="mt-5 mb-8 max-w-prose text-lg text-soft">
           Something went wrong on our side. Mostly it works again after a moment.
         </p>
-        <button type="button" onClick={reset} className="min-h-11 cursor-pointer rounded-full bg-ink px-6 text-white">
+        <button type="button" onClick={reset} className="min-h-11 cursor-pointer rounded-full bg-ink px-6 text-paper">
           Try again
         </button>
       </div>

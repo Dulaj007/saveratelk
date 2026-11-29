@@ -9,7 +9,7 @@ export function Logo({ bank, className = "h-10 w-16" }: { bank: string; classNam
       {logo ? (
         <Image src={logo} alt="" fill sizes="112px" className="object-contain p-1" />
       ) : (
-        <span aria-hidden className="engraved text-base text-text/70">
+        <span aria-hidden className="engraved text-base text-black/70">
           {shortName(bank)
             .split(" ")
             .map((word) => word[0])

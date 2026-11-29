@@ -41,7 +41,7 @@ export function Note({ title, children, seal, petals, print, className = "" }: P
     <section
       aria-label="Result"
       onPointerMove={tilt}
-      className={`iris @container relative isolate flex min-h-[25rem] flex-col overflow-hidden rounded-sm shadow-[0_1px_0_#fff_inset,0_24px_48px_-24px_color-mix(in_srgb,var(--ink)_45%,transparent),0_2px_6px_color-mix(in_srgb,var(--ink)_14%,transparent)] sm:aspect-[2.05] sm:min-h-0 ${className}`}
+      className={`iris sheen @container relative isolate flex min-h-[25rem] flex-col overflow-hidden rounded-sm sm:aspect-[2.05] sm:min-h-0 ${className}`}
     >
       <Engraving petals={petals} className="absolute inset-0 -z-10 size-full" />
       <div className="pointer-events-none absolute inset-2.5 -z-10 border border-ink/45 outline-1 outline-offset-3 outline-ink/25" />
@@ -49,11 +49,7 @@ export function Note({ title, children, seal, petals, print, className = "" }: P
       {/* The strip of foil. It changes its colour with the pointer, like a real one with the light */}
       <div
         aria-hidden
-        className="absolute inset-y-0 left-[56%] -z-10 hidden w-4 opacity-70 mix-blend-multiply sm:block"
-        style={{
-          background:
-            "linear-gradient(calc(150deg + var(--light, .4) * 60deg), #e9e4f8, #bfe6dc 30%, #f6e7ac 50%, #f3bfd0 70%, #c5d5f5)",
-        }}
+        className="foil absolute inset-y-0 left-[56%] -z-10 hidden w-4 opacity-70 mix-blend-multiply sm:block dark:mix-blend-screen"
       />
 
       <div className="flex flex-1 flex-col p-6 pb-4 sm:p-[4.5%] sm:pb-[2.5%]">
