@@ -1,48 +1,61 @@
 @import "tailwindcss";
 
+/* For the few styles that differ by more than a colour */
+@custom-variant dark {
+  :root[data-theme="dark"] & {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) & {
+      @slot;
+    }
+  }
+}
+
 /*
  * Every kind of product has the colours of a Sri Lankan banknote. The attribute is set on the
- * page, everything below only uses the variables.
+ * page, everything below only uses the variables. The dark colours are the same note under an
+ * ultraviolet lamp: the paper is black and the ink glows.
  *   ink      text, lines and solid marks
  *   a, b, c  the three tints that run into each other on a note
  *   paper    the page
  */
 :root,
 [data-note="green"] {
-  --ink: #0e4433;
-  --ink-soft: #47665a;
-  --a: #cfe7d3;
-  --b: #f3edc6;
-  --c: #f5d8cd;
-  --paper: #f3f7f1;
-  --rule: #c3d5c8;
+  --ink: light-dark(#0e4433, #93e3b9);
+  --ink-soft: light-dark(#47665a, #a0b8ab);
+  --a: light-dark(#cfe7d3, #0f4231);
+  --b: light-dark(#f3edc6, #3b3d14);
+  --c: light-dark(#f5d8cd, #4a2a22);
+  --paper: light-dark(#f3f7f1, #0c1411);
+  --rule: light-dark(#c3d5c8, #294035);
 }
 [data-note="blue"] {
-  --ink: #123f6e;
-  --ink-soft: #4a637d;
-  --a: #cbe0f3;
-  --b: #d9f0e2;
-  --c: #f1dcea;
-  --paper: #f2f6fa;
-  --rule: #bfd0e0;
+  --ink: light-dark(#123f6e, #a3cdf8);
+  --ink-soft: light-dark(#4a637d, #a3b6ca);
+  --a: light-dark(#cbe0f3, #133a5e);
+  --b: light-dark(#d9f0e2, #154033);
+  --c: light-dark(#f1dcea, #45264a);
+  --paper: light-dark(#f2f6fa, #0c1219);
+  --rule: light-dark(#bfd0e0, #2a3e52);
 }
 [data-note="orange"] {
-  --ink: #7c3108;
-  --ink-soft: #7d5c49;
-  --a: #f9d9b8;
-  --b: #f7efc2;
-  --c: #f3cfcb;
-  --paper: #fbf5ef;
-  --rule: #e4ccb9;
+  --ink: light-dark(#7c3108, #ffb885);
+  --ink-soft: light-dark(#7d5c49, #c7ac9b);
+  --a: light-dark(#f9d9b8, #5a300d);
+  --b: light-dark(#f7efc2, #45400f);
+  --c: light-dark(#f3cfcb, #532522);
+  --paper: light-dark(#fbf5ef, #17110c);
+  --rule: light-dark(#e4ccb9, #4a382c);
 }
 [data-note="purple"] {
-  --ink: #4a2466;
-  --ink-soft: #6a5878;
-  --a: #e2d3f0;
-  --b: #f6dbe2;
-  --c: #d6e2f5;
-  --paper: #f7f4fa;
-  --rule: #d5c7e0;
+  --ink: light-dark(#4a2466, #d6baf5);
+  --ink-soft: light-dark(#6a5878, #b5a8c4);
+  --a: light-dark(#e2d3f0, #35235a);
+  --b: light-dark(#f6dbe2, #4a2336);
+  --c: light-dark(#d6e2f5, #1c3257);
+  --paper: light-dark(#f7f4fa, #120f18);
+  --rule: light-dark(#d5c7e0, #3b304c);
 }
 
 @theme inline {
@@ -51,15 +64,34 @@
   --color-tint: var(--a);
   --color-paper: var(--paper);
   --color-rule: var(--rule);
-  --color-text: #15201b;
+  --color-text: light-dark(#15201b, #e8efea);
+  /* A lighter piece of paper on the page */
+  --color-sheet: light-dark(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.07));
+  /* A big area of ink. At night that would dazzle, so it is only tinted */
+  --color-slab: light-dark(var(--ink), var(--a));
+  /* Columns that are not chosen */
+  --color-column: light-dark(color-mix(in srgb, var(--ink) 32%, var(--paper)), color-mix(in srgb, var(--ink) 44%, var(--paper)));
   --font-sans: var(--font-text), ui-sans-serif, system-ui, sans-serif;
   --font-note: var(--font-engraved), "Bodoni 72", Didot, serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-html {
-  color-scheme: light;
+/* The system decides, until the visitor presses the button in the header (lib/theme.ts) */
+:root {
+  color-scheme: light dark;
   scroll-behavior: smooth;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+@media print {
+  :root,
+  :root[data-theme] {
+    color-scheme: light;
+  }
 }
 
 body {
@@ -101,6 +133,26 @@ body {
   /* The three tints of a note, printed over each other */
   .iris {
     background: linear-gradient(100deg, var(--a), var(--b) 48%, var(--c));
+  }
+
+  /* A note lies on the page, or glows on it */
+  .sheen {
+    box-shadow:
+      0 1px 0 light-dark(#fff, rgb(255 255 255 / 0.16)) inset,
+      0 24px 48px -24px color-mix(in srgb, var(--ink) 45%, transparent),
+      0 2px 6px color-mix(in srgb, var(--ink) 14%, transparent);
+  }
+
+  /* The strip of foil in a note. --light is where the pointer is, 0 to 1 */
+  .foil {
+    background: linear-gradient(
+      calc(150deg + var(--light, 0.4) * 60deg),
+      light-dark(#e9e4f8, #5b4bd6),
+      light-dark(#bfe6dc, #14a685) 30%,
+      light-dark(#f6e7ac, #c79a1c) 50%,
+      light-dark(#f3bfd0, #cf3f74) 70%,
+      light-dark(#c5d5f5, #3f7be0)
+    );
   }
 
   /* A band of engraved lines in the colour of the note, from public/pattern */
@@ -150,6 +202,24 @@ body {
   .rates :is(th, td):last-child {
     padding-right: 0;
   }
+}
+
+/* A new theme spreads over the page from the button, like the light of a lamp */
+@keyframes spread {
+  from {
+    clip-path: circle(0 at var(--from));
+  }
+  to {
+    clip-path: circle(150vmax at var(--from));
+  }
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: spread 0.6s ease-in;
 }
 
 @media (prefers-reduced-motion: reduce) {
