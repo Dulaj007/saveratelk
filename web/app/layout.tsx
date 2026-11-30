@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
+import { restoreTheme, themeColors } from "@/lib/theme";
 import "./globals.css";
 
 const text = Instrument_Sans({ subsets: ["latin"], variable: "--font-text" });
@@ -16,11 +17,21 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#f3f7f1", colorScheme: "light" };
+export const viewport: Viewport = {
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: themeColors.light },
+    { media: "(prefers-color-scheme: dark)", color: themeColors.dark },
+  ],
+};
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en-LK" className={`${text.variable} ${engraved.variable}`}>
+    // The script in the head may add the theme before React looks at this element
+    <html lang="en-LK" className={`${text.variable} ${engraved.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
+      </head>
       <body>{children}</body>
     </html>
   );
