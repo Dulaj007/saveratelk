@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { petal } from "@/lib/guilloche";
+import { watchTheme } from "@/lib/theme";
 
 interface Props {
   /** Number of petals of the rosette. The notes use the interest rate, so each rate has its own. */
@@ -111,6 +112,10 @@ export function Engraving({ petals, className }: Props) {
       element.width = width * ratio;
       element.height = height * ratio;
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      color();
+    }
+
+    function color() {
       ink = getComputedStyle(element).color;
       draw(last / 1000);
     }
@@ -124,7 +129,9 @@ export function Engraving({ petals, className }: Props) {
       if (visible) frame = requestAnimationFrame(step);
     });
     view.observe(element);
+    const unwatch = watchTheme(color);
     return () => {
+      unwatch();
       size.disconnect();
       view.disconnect();
       cancelAnimationFrame(frame);
