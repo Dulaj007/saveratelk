@@ -1,5 +1,3 @@
-import type { RateRow } from "./db";
-
 const whole = new Intl.NumberFormat("en-LK", { maximumFractionDigits: 0 });
 
 /** 1234567.8 -> "1,234,568" */
@@ -54,13 +52,4 @@ export function addMonths(date: Date, months: number): Date {
   // 31 January + 1 month is the last day of February, not the 3rd of March
   if (result.getMonth() !== ((wanted % 12) + 12) % 12) result.setDate(0);
   return result;
-}
-
-/** The most recent scraped_at across any number of rate-row batches, as a "12 Jun 2026"-style string. */
-export function formatUpdatedDate(rows: RateRow[][]): string {
-  const latest = rows.flat().reduce<Date | null>((max, r) => {
-    const d = new Date(r.scraped_at);
-    return !max || d > max ? d : max;
-  }, null);
-  return (latest ?? new Date()).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 }
