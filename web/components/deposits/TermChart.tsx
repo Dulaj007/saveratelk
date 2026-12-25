@@ -90,7 +90,7 @@ export function TermChart({ terms, months, special, onChange }: Props) {
                     />
                   )}
                   <span
-                    className={`w-7 rounded-t-[3px] transition-[height,background-color] duration-500 ${chosen ? "bg-ink" : "bg-[color-mix(in_srgb,var(--ink)_32%,var(--paper))] group-hover:bg-[color-mix(in_srgb,var(--ink)_55%,var(--paper))]"}`}
+                    className={`w-7 rounded-t-[3px] transition-[height,background-color] duration-500 ${chosen ? "bg-ink" : "bg-column group-hover:bg-[color-mix(in_srgb,var(--ink)_65%,var(--paper))]"}`}
                     style={{ height: height(yearly) }}
                   />
                 </span>
@@ -102,7 +102,7 @@ export function TermChart({ terms, months, special, onChange }: Props) {
                 {/* Who pays it, next to the pointer */}
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute top-0 z-10 hidden rounded bg-text px-2 py-1 text-xs whitespace-nowrap text-white group-hover:block"
+                  className="pointer-events-none absolute top-0 z-10 hidden rounded bg-text px-2 py-1 text-xs whitespace-nowrap text-paper group-hover:block"
                 >
                   {banks}
                 </span>
@@ -114,7 +114,7 @@ export function TermChart({ terms, months, special, onChange }: Props) {
       {advertised && (
         <p className="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-soft">
           <span className="flex items-center gap-2">
-            <span className="h-3 w-3 rounded-[2px] bg-ink/40" /> What you earn a year
+            <span className="h-3 w-3 rounded-[2px] bg-column" /> What you earn a year
           </span>
           <span className="flex items-center gap-2">
             <span className="h-3 w-3 rounded-[2px] border border-dashed border-ink/60" /> What the bank advertises for the

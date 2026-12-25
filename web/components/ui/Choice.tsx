@@ -26,7 +26,7 @@ export function Choice<T extends string | number>({ label, options, value, onCha
         {options.map((option) => (
           <label
             key={option.value}
-            className="flex min-h-10 cursor-pointer items-center rounded-full border border-rule bg-white/60 px-4 text-[0.9375rem] transition-colors select-none hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+            className="flex min-h-10 cursor-pointer items-center rounded-full border border-rule bg-sheet px-4 text-[0.9375rem] transition-colors select-none hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-paper has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
           >
             <input
               type="radio"

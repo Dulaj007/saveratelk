@@ -8,7 +8,7 @@ export function Page({ note, children }: { note: "green" | "blue" | "orange" | "
     <div data-note={note} className="flex min-h-dvh flex-col bg-paper">
       <a
         href="#main"
-        className="absolute left-4 -top-20 z-10 rounded-md bg-ink px-4 py-2 text-white focus:top-4"
+        className="absolute left-4 -top-20 z-10 rounded-md bg-ink px-4 py-2 text-paper focus:top-4"
       >
         Skip to the content
       </a>

@@ -20,7 +20,11 @@ websites and compare percentages.
 - **Loans and cards** with the monthly instalment, for the best customers and for everybody else.
 - **Every bank on its own page**, with all its rates and how they changed since June 2026.
 - **Free data** as [JSON](https://saveratelk.vercel.app/api/rates) and [CSV](https://saveratelk.vercel.app/api/rates?format=csv).
+- **Light and dark.** The site follows your browser, and a button changes it. At night the notes look like real ones under an
+  ultraviolet lamp.
 - Every choice is part of the address, so you can send your comparison to somebody.
+
+![The same page in the light and the dark theme](docs/dark.webp)
 
 | Bank by bank | Loans |
 | --- | --- |

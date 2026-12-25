@@ -44,7 +44,7 @@ export function Ranking({ ranking, deposits, banks, wish, keep }: Props) {
                 type="button"
                 aria-expanded={shown}
                 onClick={() => setOpen(shown ? null : offer.bank)}
-                className="block w-full cursor-pointer transition-colors hover:bg-white/60"
+                className="block w-full cursor-pointer transition-colors hover:bg-sheet"
               >
                 <Row
                   place={place}
@@ -60,7 +60,7 @@ export function Ranking({ ranking, deposits, banks, wish, keep }: Props) {
               </button>
 
               {shown && (
-                <div className="mb-4 grid gap-6 rounded-md bg-white/70 p-5 sm:ml-11 sm:grid-cols-2">
+                <div className="mb-4 grid gap-6 rounded-md bg-sheet p-5 sm:ml-11 sm:grid-cols-2">
                   <div>
                     <h3 className="mb-1 text-sm font-medium text-soft">Other ways to get {term(wish.months)} here</h3>
                     {others.length ? (

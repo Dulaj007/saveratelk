@@ -83,7 +83,7 @@ export default async function BankPage({ params }: Props) {
 
       {bank.stale && (
         <p className="wrap mt-6">
-          <span className="block rounded-md bg-text px-4 py-3 text-white">
+          <span className="block rounded-md bg-text px-4 py-3 text-paper">
             The rates page of {shortName(code, bank.name)} could not be read lately. These are the last known rates, and they are
             not part of the comparisons.
           </span>

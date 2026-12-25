@@ -133,7 +133,7 @@ export function Loans({ rates, banks }: { rates: RawRate[]; banks: Bank[] }) {
           </p>
           <ul className="flex flex-wrap gap-3">
             {starting.map((offer) => (
-              <li key={offer.bank} className="rounded-sm bg-white/70 px-4 py-3 ring-1 ring-rule">
+              <li key={offer.bank} className="rounded-sm bg-sheet px-4 py-3 ring-1 ring-rule">
                 <span className="font-medium">{shortName(offer.bank)}</span> {span(offer)}
                 {offer.condition && <span className="block text-sm text-soft">{offer.condition}</span>}
               </li>

@@ -15,7 +15,7 @@ export function Freshness({ data }: { data: RateData }) {
   }
   if (data.age > OLD_DAYS) {
     return (
-      <p role="status" className="rounded-md bg-text px-4 py-3 text-[0.9375rem] text-white">
+      <p role="status" className="rounded-md bg-text px-4 py-3 text-[0.9375rem] text-paper">
         These rates are from {day(data.collected)}. The daily update has not worked since then, so please check with the
         bank.
       </p>
