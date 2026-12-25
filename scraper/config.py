@@ -12,6 +12,7 @@ loaded from environment variables, with safe defaults for local development.
 """
 
 import os
+
 from dotenv import load_dotenv
 
 load_dotenv()

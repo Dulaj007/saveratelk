@@ -29,15 +29,15 @@ to avoid storing that overlap twice.
 import re
 import time
 
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from webdriver_manager.chrome import ChromeDriverManager
 from bs4 import BeautifulSoup
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
 
-from config import USER_AGENT, SELENIUM_HEADLESS
-from lib.robots import is_allowed
+from config import SELENIUM_HEADLESS, USER_AGENT
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "dfcc"
 FD_URL = "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"

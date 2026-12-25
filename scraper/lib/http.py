@@ -8,12 +8,13 @@ and retry logic across all bank scraper modules. Every outbound HTTP request
 in this project must go through fetch() so these policies are never bypassed.
 """
 
-import time
 import logging
+import time
+
 import requests
 from requests import Response
 
-from config import USER_AGENT, REQUEST_TIMEOUT, REQUEST_DELAY, MAX_RETRIES, RETRY_BACKOFF
+from config import MAX_RETRIES, REQUEST_DELAY, REQUEST_TIMEOUT, RETRY_BACKOFF, USER_AGENT
 
 logger = logging.getLogger(__name__)
 

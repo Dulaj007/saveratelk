@@ -18,11 +18,12 @@ excluded, since it is a separate certificate product, not a standard deposit.
 """
 
 import re
+
 from bs4 import BeautifulSoup
 
 from lib.http import fetch
-from lib.robots import is_allowed
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "nsb"
 RATES_URL = "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"

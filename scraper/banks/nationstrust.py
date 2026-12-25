@@ -38,8 +38,8 @@ import re
 import pdfplumber
 
 from lib.http import fetch
-from lib.robots import is_allowed
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "nationstrust"
 RATES_PAGE_URL = "https://www.nationstrust.com/rates-tariffs"

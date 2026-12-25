@@ -42,9 +42,9 @@ from datetime import datetime, timezone
 import openpyxl
 from bs4 import BeautifulSoup
 
+from lib.db import existing_cbsl_periods, insert_cbsl
 from lib.http import fetch
 from lib.robots import is_allowed
-from lib.db import insert_cbsl, existing_cbsl_periods
 
 STATISTICS_PAGE_URL = "https://www.cbsl.gov.lk/en/statistics/statistical-tables/monetary-sector"
 

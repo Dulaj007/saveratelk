@@ -20,7 +20,6 @@ reused for the lifetime of the scrape process.
 
 import logging
 from datetime import datetime, timezone
-from typing import Optional
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import psycopg2
@@ -31,7 +30,7 @@ from lib.models import RateRecord
 
 logger = logging.getLogger(__name__)
 
-_conn: Optional[PgConnection] = None
+_conn: PgConnection | None = None
 
 
 def normalize_dsn(dsn: str) -> str:
@@ -107,9 +106,9 @@ def insert_rate(record: RateRecord, bank_id: int) -> None:
 def insert_cbsl(
     indicator: str,
     value: float,
-    period: Optional[str],
+    period: str | None,
     source_url: str,
-    scraped_at: Optional[datetime] = None,
+    scraped_at: datetime | None = None,
 ) -> None:
     """
     Insert one CBSL benchmark value into the cbsl_benchmarks table.
@@ -150,10 +149,10 @@ def existing_cbsl_periods(indicator: str) -> set[str]:
 
 
 def insert_scrape_run(
-    bank_id: Optional[int],
+    bank_id: int | None,
     status: str,
     records_found: int,
-    error_message: Optional[str],
+    error_message: str | None,
     started_at: datetime,
     finished_at: datetime,
 ) -> None:
@@ -179,7 +178,7 @@ def insert_scrape_run(
     conn.commit()
 
 
-def get_bank_id(code: str) -> Optional[int]:
+def get_bank_id(code: str) -> int | None:
     """
     Look up the integer PK for a bank by its short code.
 
@@ -196,7 +195,7 @@ def get_bank_id(code: str) -> Optional[int]:
     return row[0] if row else None
 
 
-def get_bank_code(bank_id: int) -> Optional[str]:
+def get_bank_code(bank_id: int) -> str | None:
     """
     Look up a bank's short code by its integer PK. The inverse of
     get_bank_id(), used by the retry queue to turn a stored bank_id back
@@ -215,7 +214,7 @@ def get_bank_code(bank_id: int) -> Optional[str]:
     return row[0] if row else None
 
 
-def has_pending_retry(bank_id: Optional[int]) -> bool:
+def has_pending_retry(bank_id: int | None) -> bool:
     """
     Return True if a retry is already queued for bank_id (or for the CBSL
     collector, when bank_id is None), so a second one is never scheduled
@@ -233,7 +232,7 @@ def has_pending_retry(bank_id: Optional[int]) -> bool:
         return cur.fetchone() is not None
 
 
-def insert_pending_retry(bank_id: Optional[int], retry_at: datetime) -> None:
+def insert_pending_retry(bank_id: int | None, retry_at: datetime) -> None:
     """
     Queue a one-shot retry for bank_id (or the CBSL collector, when
     bank_id is None) at retry_at.
@@ -251,7 +250,7 @@ def insert_pending_retry(bank_id: Optional[int], retry_at: datetime) -> None:
     conn.commit()
 
 
-def get_due_retries(now: datetime) -> list[tuple[int, Optional[int]]]:
+def get_due_retries(now: datetime) -> list[tuple[int, int | None]]:
     """
     Return (id, bank_id) for every pending_retries row whose retry_at has
     arrived, oldest first.

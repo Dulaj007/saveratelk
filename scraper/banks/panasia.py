@@ -27,15 +27,15 @@ payment frequency (maturity) while longer ones offer several.
 import re
 import time
 
-from selenium import webdriver
-from selenium.webdriver.chrome.service import Service
-from selenium.webdriver.chrome.options import Options
-from webdriver_manager.chrome import ChromeDriverManager
 from bs4 import BeautifulSoup
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from webdriver_manager.chrome import ChromeDriverManager
 
-from config import USER_AGENT, SELENIUM_HEADLESS
-from lib.robots import is_allowed
+from config import SELENIUM_HEADLESS, USER_AGENT
 from lib.models import RateRecord
+from lib.robots import is_allowed
 
 BANK_CODE = "panasia"
 FD_URL = "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
@@ -112,7 +112,7 @@ def _parse_fd_table(table) -> list[RateRecord]:
     aers     = [c.get_text(strip=True) for c in rows[3].find_all(["td", "th"])[1:]]
 
     records = []
-    for tenure_label, payment_label, rate_text, aer_text in zip(tenures, payments, rates, aers):
+    for tenure_label, payment_label, rate_text, aer_text in zip(tenures, payments, rates, aers, strict=False):
         tenure_match = re.search(r"(\d+)\s*(Month|Year)s?", tenure_label, re.IGNORECASE)
         rate_match = _RATE_PATTERN.search(rate_text)
         if not tenure_match or not rate_match:
