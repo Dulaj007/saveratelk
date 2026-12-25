@@ -1,0 +1,5792 @@
+{
+ "banks": {
+  "hnb": {
+   "collected": "2026-12-24T23:55:41+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.3,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.31,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.99,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 9.55,
+     "min_deposit": 25000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.8,
+     "min_deposit": 25000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.35,
+     "min_deposit": 25000.0,
+     "interest_payment": "annually",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 12.0,
+     "annual_effective_rate": 11.35,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.55,
+     "min_deposit": 25000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.75,
+     "min_deposit": 25000.0,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.95,
+     "min_deposit": 25000.0,
+     "interest_payment": "annually",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.95,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.15,
+     "min_deposit": 25000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.2,
+     "min_deposit": 25000.0,
+     "interest_payment": "quarterly",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.35,
+     "min_deposit": 25000.0,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.55,
+     "min_deposit": 25000.0,
+     "interest_payment": "annually",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.55,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.05,
+     "min_deposit": 25000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.15,
+     "min_deposit": 25000.0,
+     "interest_payment": "quarterly",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.25,
+     "min_deposit": 25000.0,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.55,
+     "min_deposit": 25000.0,
+     "interest_payment": "annually",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 13.0,
+     "annual_effective_rate": 10.55,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 4,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 11.41,
+     "interest_payment": "at-maturity",
+     "notes": "Special offer, cannot be renewed",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 9,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 11.15,
+     "interest_payment": "at-maturity",
+     "notes": "Special offer, cannot be renewed",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 15,
+     "interest_rate": 12.0,
+     "annual_effective_rate": 11.83,
+     "interest_payment": "at-maturity",
+     "notes": "Special offer, cannot be renewed",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 18,
+     "interest_rate": 12.0,
+     "annual_effective_rate": 11.67,
+     "interest_payment": "at-maturity",
+     "notes": "Special offer, cannot be renewed",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.05,
+     "min_deposit": 200000.0,
+     "interest_payment": "monthly",
+     "notes": "Senior Citizens rate",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.5,
+     "annual_effective_rate": 10.5,
+     "min_deposit": 200000.0,
+     "interest_payment": "at-maturity",
+     "notes": "Senior Citizens rate",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Ordinary Savings Account",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Singithi Kirikatiyo Account",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Capital Savings Account LKR 50,000 to LKR 99,999",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Capital Savings Account LKR 100,000 to LKR 499,999",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.5,
+     "annual_effective_rate": 4.59,
+     "notes": "Capital Savings Account LKR 500,000 above",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "annual_effective_rate": 3.56,
+     "notes": "Singithi Lama Account",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "annual_effective_rate": 3.56,
+     "notes": "HNB Teen Account",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "HNB TEEN +",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "HNB Youth - up to LKR 9,999",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "HNB Youth - LKR 10,000 and above",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Sathkara Savings Account - LKR 50,000 and above",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Senior Citizens Account - LKR 50,000 and above",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "HNB Adhistana",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "HNB Yauwanabhimana",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Net Saver Savings Account (E-Savings)",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "min_deposit": 500000.0,
+     "notes": "Money Market Savings Account",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "notes": "HNB Savings + - 00 - 4,999.99",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "HNB Savings + - 5,000 - 49,999.99",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "HNB Savings + - 50,000 - 499,999.99",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.5,
+     "annual_effective_rate": 4.59,
+     "notes": "HNB Savings + - 500,000 - 999,999.99",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 5.5,
+     "annual_effective_rate": 5.64,
+     "notes": "HNB Savings + - 1,000,000 and above",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "E-Saver + - Rs. 0 - Rs. 2,999.99",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "E-Saver + - Rs. 3,000 - Rs. 499,999.99",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "notes": "E-Saver + - Rs. 500,000.00 to Rs. 4,999,999.99",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.38,
+     "notes": "E-Saver + - Rs. 5,000,000.00 and above",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 12,
+     "interest_rate": 12.5,
+     "notes": "1 Year, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 12,
+     "interest_rate": 15.0,
+     "notes": "1 Year, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 24,
+     "interest_rate": 13.0,
+     "notes": "2 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 24,
+     "interest_rate": 15.25,
+     "notes": "2 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 36,
+     "interest_rate": 13.0,
+     "notes": "3 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 36,
+     "interest_rate": 15.25,
+     "notes": "3 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.0,
+     "notes": "4 to 5 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 60,
+     "interest_rate": 15.5,
+     "notes": "4 to 5 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 84,
+     "interest_rate": 14.5,
+     "notes": "6 to 7 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 84,
+     "interest_rate": 16.5,
+     "notes": "6 to 7 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 15.5,
+     "notes": "8 to 10 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 17.5,
+     "notes": "8 to 10 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 36,
+     "interest_rate": 15.0,
+     "notes": "Up to 3 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 36,
+     "interest_rate": 16.5,
+     "notes": "Up to 3 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 60,
+     "interest_rate": 15.5,
+     "notes": "4 - 5 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 60,
+     "interest_rate": 17.5,
+     "notes": "4 - 5 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 84,
+     "interest_rate": 16.5,
+     "notes": "6 - 7 Years, salary to HNB",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 84,
+     "interest_rate": 18.5,
+     "notes": "6 - 7 Years, other customers",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 36,
+     "interest_rate": 13.5,
+     "notes": "1 to 3 years, with grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 36,
+     "interest_rate": 13.0,
+     "notes": "1 to 3 years, without grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 48,
+     "interest_rate": 14.0,
+     "notes": "4 years, with grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 48,
+     "interest_rate": 13.5,
+     "notes": "4 years, without grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.0,
+     "notes": "5 years, with grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 60,
+     "interest_rate": 13.5,
+     "notes": "5 years, without grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 72,
+     "interest_rate": 14.5,
+     "notes": "6 years, without grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 84,
+     "interest_rate": 15.5,
+     "notes": "7 years, without grace period",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 15.0,
+     "notes": "All pawning facilities below Rs. 1 Mn",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 14.75,
+     "notes": "All pawning facilities above Rs. 1 Mn",
+     "source_url": "https://www.hnb.lk/interest-rates"
+    }
+   ]
+  },
+  "boc": {
+   "collected": "2026-12-24T23:49:49+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 7.0,
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 7.5,
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 7.75,
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 7.75,
+     "interest_payment": "monthly",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.5,
+     "interest_payment": "at-maturity",
+     "notes": "Senior Citizens rate",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.25,
+     "interest_payment": "monthly",
+     "notes": "Senior Citizens rate",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 9.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 8.5,
+     "interest_payment": "monthly",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 8.75,
+     "interest_payment": "annually",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.25,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 8.5,
+     "interest_payment": "monthly",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 8.75,
+     "interest_payment": "annually",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.5,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 8.5,
+     "interest_payment": "monthly",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 8.75,
+     "interest_payment": "annually",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.75,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 8.5,
+     "interest_payment": "monthly",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 8.75,
+     "interest_payment": "annually",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "notes": "Ordinary Savings",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.25,
+     "notes": "Samurdhi Investment",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "notes": "18 + Youth Savings Account Scheme",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "notes": "14 + Teenagers' Savings Account Scheme",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "notes": "Kantha Ran Ginum",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "notes": "Ran Kekulu Ginum",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "notes": "Senior Citizens Savings",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.0,
+     "notes": "BOC Personal Loan Scheme: Upto 5 Years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 84,
+     "interest_rate": 14.5,
+     "notes": "BOC Personal Loan Scheme: Above 5 Years and Upto 7 Years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 120,
+     "interest_rate": 15.0,
+     "notes": "BOC Personal Loan Scheme: Above 7 years to 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 60,
+     "interest_rate": 13.0,
+     "notes": "BOC Special Personal Loan Scheme: Upto 5 Years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 84,
+     "interest_rate": 13.5,
+     "notes": "BOC Special Personal Loan Scheme: Above 5 Years and Upto 7 Years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 120,
+     "interest_rate": 14.5,
+     "notes": "BOC Special Personal Loan Scheme: Above 7 years to 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 13.0,
+     "notes": "Aggregate Housing Loan amount up to Rs. 5.0 Mn: Up to 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 14.5,
+     "notes": "Aggregate Housing Loan amount up to Rs. 5.0 Mn: Above 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 13.0,
+     "notes": "Aggregate Housing Loan amount from Rs. 5.0 Mn up to Rs. 7.5 Mn: Up to 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 14.5,
+     "notes": "Aggregate Housing Loan amount from Rs. 5.0 Mn up to Rs. 7.5 Mn: Above 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 14.0,
+     "notes": "BOC Housing Loan: Up to 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 180,
+     "interest_rate": 15.0,
+     "notes": "BOC Housing Loan: 10 years to 15 Years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 15.5,
+     "notes": "BOC Housing Loan: Above 15 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 14.0,
+     "notes": "Special Housing Loans: Up to 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 180,
+     "interest_rate": 15.0,
+     "notes": "Special Housing Loans: 10 years to 15 Years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 15.5,
+     "notes": "Special Housing Loans: Above 15 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 14.0,
+     "notes": "Housing Loan for employees in Airport and Aviation Service: Up to 10 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 180,
+     "interest_rate": 15.0,
+     "notes": "Housing Loan for employees in Airport and Aviation Service: 10 years to 15 Years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 15.5,
+     "notes": "Housing Loan for employees in Airport and Aviation Service: Above 15 years",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "interest_rate": 13.0,
+     "notes": "Motor Vehicle - Unregistered (minimum rate)",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "interest_rate": 14.5,
+     "notes": "Motor Vehicle - Unregistered (maximum rate)",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "interest_rate": 13.5,
+     "notes": "Motor Vehicle Registered (minimum rate)",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "interest_rate": 15.5,
+     "notes": "Motor Vehicle Registered (maximum rate)",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "interest_rate": 17.0,
+     "notes": "Machinery (minimum rate)",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.0,
+     "notes": "BOC Comprehensive Educational Loan",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 84,
+     "interest_rate": 15.0,
+     "notes": "BOC Comprehensive Educational Loan",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 15.0,
+     "notes": "Pawning",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    },
+    {
+     "product_type": "card",
+     "interest_rate": 28.0,
+     "notes": "Credit Cards",
+     "source_url": "https://www.boc.lk/rates-tariff"
+    }
+   ]
+  },
+  "seylan": {
+   "collected": "2026-12-24T23:45:31+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 2,
+     "interest_rate": 8.25,
+     "annual_effective_rate": 8.54,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.31,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 5,
+     "interest_rate": 11.25,
+     "annual_effective_rate": 11.63,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.99,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 7,
+     "interest_rate": 11.5,
+     "annual_effective_rate": 11.78,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.97,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.54,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 12.5,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Below LKR 999.99",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "LKR 1,000.00 to LKR 9,999.99",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "LKR 10,000.00 & above",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 12.5,
+     "notes": "From 12.5% at 01 Year tenure (best-case category); rate varies by tenure, employment/income category, and credit card & internet banking status.",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "personal_loan",
+     "interest_rate": 12.25,
+     "notes": "From 12.25% at 01 Year tenure (best-case category); rate varies by tenure, employment/income category, and credit card & internet banking status.",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "leasing",
+     "interest_rate": 12.25,
+     "notes": "From 12.25% at 01 Year tenure (best-case category); rate varies by tenure, employment/income category, and credit card & internet banking status.",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "education_loan",
+     "interest_rate": 12.7,
+     "notes": "From 12.7% at 01 Year tenure (best-case category); rate varies by tenure, employment/income category, and credit card & internet banking status.",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 13.0,
+     "notes": "Overdrafts",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 15.0,
+     "notes": "12 Months - Pawning",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 15.0,
+     "notes": "3 Months Gold Loan",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 16.0,
+     "notes": "3 Months Gold Loan Plus",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 14.5,
+     "notes": "6 Months Gold Loan Plus",
+     "source_url": "https://www.seylan.lk/interest-rates"
+    }
+   ]
+  },
+  "nsb": {
+   "collected": "2026-12-24T23:45:36+00:00",
+   "rates": [
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 5.0,
+     "interest_payment": "monthly",
+     "notes": "Ordinary Savings",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 5.0,
+     "interest_payment": "annually",
+     "notes": "Postal Savings",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 100.0,
+     "interest_payment": "monthly",
+     "notes": "Rata Ithuru",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 500.0,
+     "interest_payment": "monthly",
+     "notes": "Sthree",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "min_deposit": 5.0,
+     "interest_payment": "monthly",
+     "notes": "Hapan and Punchi Hapan",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 1000.0,
+     "interest_payment": "monthly",
+     "notes": "Ithuru Mithuru (i’m), up to 3.5%",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 1000.0,
+     "interest_payment": "monthly",
+     "notes": "Neo, up to 3.25%",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 5000.0,
+     "interest_payment": "monthly",
+     "notes": "Ithurum Niwasa",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 1000.0,
+     "interest_payment": "monthly",
+     "notes": "Happy Savings, up to 6%",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "min_deposit": 100.0,
+     "interest_payment": "quarterly",
+     "notes": "Smile",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 8.0,
+     "min_deposit": 100.0,
+     "interest_payment": "monthly",
+     "notes": "Pas Avurudu Account",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.25,
+     "min_deposit": 1000.0,
+     "interest_payment": "monthly",
+     "notes": "Pension Plus, up to 7.55%",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "min_deposit": 1000000.0,
+     "interest_payment": "monthly",
+     "notes": "Premier Savings Resident Sri Lankans, up to 8%",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.0,
+     "min_deposit": 500000.0,
+     "interest_payment": "monthly",
+     "notes": "Premier Savings – Sri Lankan citizens employed abroad & Sri Lankan citizens reside outside Sri Lanka, up to 8%",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.75,
+     "min_deposit": 5000000.0,
+     "interest_payment": "monthly",
+     "notes": "Premier Savings- Corporate Customers -Non-lndividual, up to 8%",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 8.27,
+     "min_deposit": 100000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "min_deposit": 1000000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.38,
+     "min_deposit": 1000000.0,
+     "interest_payment": "monthly",
+     "notes": "For retirement benefits",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.5,
+     "annual_effective_rate": 8.39,
+     "min_deposit": 1000000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "min_deposit": 1000000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.25,
+     "annual_effective_rate": 8.51,
+     "min_deposit": 25000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "min_deposit": 1000000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "min_deposit": 1000000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 8.63,
+     "min_deposit": 1000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.0,
+     "min_deposit": 1000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 7.75,
+     "annual_effective_rate": 8.03,
+     "min_deposit": 25000.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 7,
+     "interest_rate": 7.85,
+     "annual_effective_rate": 7.98,
+     "min_deposit": 500000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 7.75,
+     "annual_effective_rate": 7.9,
+     "min_deposit": 1000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 4,
+     "interest_rate": 7.6,
+     "annual_effective_rate": 7.79,
+     "min_deposit": 500000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.71,
+     "min_deposit": 1000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 7.0,
+     "annual_effective_rate": 7.18,
+     "min_deposit": 500000.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nsb.lk/rates-tarriffs/rupee-deposit-rates/"
+    }
+   ]
+  },
+  "ndb": {
+   "collected": "2026-12-24T23:46:09+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.3,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 8.25,
+     "annual_effective_rate": 8.57,
+     "interest_payment": "at-maturity",
+     "notes": "Neos FD",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.2,
+     "annual_effective_rate": 9.6,
+     "interest_payment": "monthly",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.5,
+     "annual_effective_rate": 9.84,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 10.11,
+     "interest_payment": "at-maturity",
+     "notes": "Neos FD",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.4,
+     "annual_effective_rate": 9.82,
+     "interest_payment": "monthly",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.99,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.25,
+     "interest_payment": "at-maturity",
+     "notes": "Neos FD",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 9,
+     "interest_rate": 9.35,
+     "annual_effective_rate": 9.76,
+     "interest_payment": "monthly",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 9,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.87,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 9,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.12,
+     "interest_payment": "at-maturity",
+     "notes": "Neos FD",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 10.45,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 11.5,
+     "annual_effective_rate": 10.38,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 12.0,
+     "annual_effective_rate": 10.3,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 13.0,
+     "annual_effective_rate": 10.53,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Easy Saver - Tier 1  0-2,499.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.25,
+     "annual_effective_rate": 2.27,
+     "notes": "Easy Saver - Tier 2  2,500 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Salary Max Savings - Tier 1  0-2,499.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Salary Max Savings - Tier 2  2,500 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Shilpa Children's Savings Account - Tier 1   0-999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Shilpa Children's Savings Account - Tier 2   1,000 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 5.0,
+     "annual_effective_rate": 5.12,
+     "notes": "Shilpa Children's Savings Account - Tier 3 Reward Interest (Net)",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Real Saver - Tier 1    0 - 2,499.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Real Saver - Tier 2    2,500 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Real Saver - Reward Interest (Net)",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Money Market Savings - Tier 1   0 - 999,999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "notes": "Money Market Savings - Tier 2   1,000,000.00 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "NDB Pixel - Tier 1   0 - 4999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "NDB Pixel - Tier 2   5000 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Araliya Savings - Tier 1   0 - 2,499.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Araliya Savings - Tier 2   2,500 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.125,
+     "annual_effective_rate": 3.17,
+     "notes": "Araliya Savings - Reward Interest (Net)",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Aachara Savings - Tier 1 0 - 999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Aachara Savings - Tier 2 1000.00 and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "notes": "Saving Planner - Individual - 1 Year",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "notes": "Saving Planner - Individual - 2-5 Years",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "notes": "Saving Planner - Individual - 6 - 10 Years",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "notes": "Saving Planner - Minor - 1 Year",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "notes": "Saving Planner - Minor - 2-5 Years",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "notes": "Saving Planner - Minor - 6 - 18 Years",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 6.5,
+     "annual_effective_rate": 6.7,
+     "notes": "Savings Certificate - N/A",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Big Saver Plus - Tier 1 0 - 99,999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "annual_effective_rate": 3.56,
+     "notes": "Big Saver Plus - Tier 2 100,000.00 - 999,999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Big Saver Plus - Tier 3 1 Million and above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "notes": "Reverse Planner - 5 - 20 Years",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "NDB Zee - Tier 1 0 - 99,999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "NDB Zee - Tier 2 100,000.00 & above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Privilege Junior Savings - Tier1 0-999.99",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.25,
+     "annual_effective_rate": 3.3,
+     "notes": "Privilege Junior Savings - Tier 2 1,000 & above",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 6.5,
+     "annual_effective_rate": 6.7,
+     "notes": "Privilege Junior Savings - Tier 3 Reward Interest",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-deposits"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 13.5,
+     "notes": "Home Loans (Variable interest rate); up to 14.50%",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 17.0,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    },
+    {
+     "product_type": "personal_loan",
+     "interest_rate": 14.5,
+     "notes": "General personal loan Special rate for doctors Solar Vantage; up to 15.00%",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 15.5,
+     "notes": "Overdraft",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 12.5,
+     "notes": "Margin trading Overdraft",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    },
+    {
+     "product_type": "card",
+     "interest_rate": 27.6,
+     "notes": "2.3% a month",
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 14.0,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    },
+    {
+     "product_type": "education_loan",
+     "interest_rate": 14.75,
+     "source_url": "https://www.ndbbank.com/rates/interest-rates-on-advances"
+    }
+   ]
+  },
+  "nationstrust": {
+   "collected": "2026-12-24T23:46:21+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.3,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.31,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.99,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.96,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.54,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 11.25,
+     "annual_effective_rate": 9.34,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.55,
+     "annual_effective_rate": 9.98,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 9.55,
+     "annual_effective_rate": 9.98,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.47,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.55,
+     "annual_effective_rate": 9.98,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.15,
+     "annual_effective_rate": 9.54,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 8.95,
+     "annual_effective_rate": 9.33,
+     "interest_payment": "monthly",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.45,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "annually",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "annually",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.55,
+     "annual_effective_rate": 9.55,
+     "interest_payment": "annually",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.35,
+     "annual_effective_rate": 9.35,
+     "interest_payment": "annually",
+     "source_url": "https://www.nationstrust.com/deposit-interest-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Call Deposit - LKR",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Nations Saver - 0 - 4,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Nations Saver - 5,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Nations Max Bonus - 0 - 1,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Nations Max Bonus - 2,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Nations Mega Saver - 500,000 - 999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.25,
+     "annual_effective_rate": 3.3,
+     "notes": "Nations Mega Saver - 1,000,000 - 2,999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "annual_effective_rate": 3.56,
+     "notes": "Nations Mega Saver - 3,000,000 - 9,999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.75,
+     "annual_effective_rate": 4.85,
+     "notes": "Nations Mega Saver - 10,000,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Nations Salary Saver - 0 - 4,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Nations Salary Saver - 5,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 5.0,
+     "annual_effective_rate": 5.12,
+     "notes": "Nations Kidz - 500 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "annual_effective_rate": 3.56,
+     "notes": "Nations Prabuddha - 1,000 - 4,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Nations Prabuddha - 5,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Nations Tax Planner - 0 - 1,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Nations Tax Planner - 2,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 8.5,
+     "annual_effective_rate": 8.84,
+     "notes": "Kidz Investment Plan - 0 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.3,
+     "notes": "Personal Investment Plan - 0 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 6.0,
+     "annual_effective_rate": 6.17,
+     "notes": "Nations Business Investment Plan - 0 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Corporate Money Market Savings - 0 - 499,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Corporate Money Market Savings - 500,000 - 999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.5,
+     "annual_effective_rate": 4.59,
+     "notes": "Corporate Money Market Savings - 1,000,000 - 2,999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.75,
+     "annual_effective_rate": 4.85,
+     "notes": "Corporate Money Market Savings - 3,000,000 - 9,999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 5.0,
+     "annual_effective_rate": 5.12,
+     "notes": "Corporate Money Market Savings - 10,000,000 - 49,999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "notes": "Corporate Money Market Savings - 50,000,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Money Market Savings - 50,000 - 999,999.99",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "notes": "Money Market Savings - 1,000,000 and above",
+     "source_url": "https://www.nationstrust.com/savings-rates"
+    }
+   ]
+  },
+  "peoples": {
+   "collected": "2026-12-24T23:46:27+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 7.0,
+     "annual_effective_rate": 7.23,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.71,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 7.25,
+     "annual_effective_rate": 7.5,
+     "interest_payment": "monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 7.75,
+     "annual_effective_rate": 7.9,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 7.5,
+     "annual_effective_rate": 7.76,
+     "interest_payment": "monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.75,
+     "annual_effective_rate": 8.75,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.45,
+     "annual_effective_rate": 8.79,
+     "interest_payment": "monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 9.5,
+     "annual_effective_rate": 9.09,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 8.75,
+     "annual_effective_rate": 9.11,
+     "interest_payment": "monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 9.14,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 8.8,
+     "annual_effective_rate": 9.16,
+     "interest_payment": "monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 10.5,
+     "annual_effective_rate": 9.16,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 8.8,
+     "annual_effective_rate": 9.16,
+     "interest_payment": "monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.16,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 8.8,
+     "annual_effective_rate": 9.16,
+     "interest_payment": "monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Isuru Udana (Deposits upto Rs. 500,000/- )",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.25,
+     "annual_effective_rate": 4.33,
+     "notes": "Isuru Udana(over Rs. 500,000/-)",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Sisu Udana(Deposits upto Rs. 500,000/-)",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.25,
+     "annual_effective_rate": 4.33,
+     "notes": "Sisu Udana(over Rs. 500,000/-)",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "All Minor Savings",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.25,
+     "annual_effective_rate": 3.3,
+     "notes": "YES",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.25,
+     "annual_effective_rate": 3.3,
+     "notes": "YES TEENS",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Vanitha Vasana",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Jana Jaya",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.0,
+     "annual_effective_rate": 4.07,
+     "notes": "Jana Jaya (Minor)",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.75,
+     "annual_effective_rate": 2.78,
+     "notes": "People’s Investment Account",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Harvest",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.75,
+     "annual_effective_rate": 2.78,
+     "notes": "Samurdhi Savings",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Normal Savings",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "annual_effective_rate": 3.56,
+     "notes": "Parinatha",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.75,
+     "annual_effective_rate": 2.78,
+     "notes": "Savings (Co-op)",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Aswenna",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Suwa Sevana",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "housing_loan",
+     "interest_rate": 13.5,
+     "notes": "up to 15.5%",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "personal_loan",
+     "interest_rate": 13.5,
+     "notes": "up to 16.0%",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "leasing",
+     "interest_rate": 13.5,
+     "notes": "up to 15.0%",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "education_loan",
+     "interest_rate": 13.0,
+     "notes": "up to 14.5%",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 17.0,
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "card",
+     "interest_rate": 28.0,
+     "notes": "28% p.a. / 2.3% monthly",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 16.5,
+     "notes": "up to 17.50%",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 23.0,
+     "notes": "up to 32.0%",
+     "source_url": "https://www.peoplesbank.lk/interest-rates/"
+    }
+   ]
+  },
+  "dfcc": {
+   "collected": "2026-12-24T23:46:54+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 7.75,
+     "annual_effective_rate": 8.03,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 2,
+     "interest_rate": 7.75,
+     "annual_effective_rate": 8.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.5,
+     "annual_effective_rate": 9.84,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.99,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.43,
+     "annual_effective_rate": 9.84,
+     "interest_payment": "monthly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.56,
+     "annual_effective_rate": 9.99,
+     "interest_payment": "monthly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 9.57,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 11.25,
+     "annual_effective_rate": 10.18,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 12.0,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 12.5,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 9.98,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "monthly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.73,
+     "annual_effective_rate": 10.18,
+     "interest_payment": "monthly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.84,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "monthly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "monthly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.07,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "quarterly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.81,
+     "annual_effective_rate": 10.18,
+     "interest_payment": "quarterly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.92,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "quarterly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.83,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "quarterly",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.19,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.93,
+     "annual_effective_rate": 10.18,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 10.05,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.95,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.45,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 10.18,
+     "annual_effective_rate": 10.18,
+     "interest_payment": "annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 10.3,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.2,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "annually",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=fixed_deposits"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 0.0,
+     "annual_effective_rate": 0.0,
+     "notes": "Up to 49,999.99",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=saving_rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.5,
+     "annual_effective_rate": 3.56,
+     "notes": "50,000.00 – 499,999",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=saving_rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.5,
+     "annual_effective_rate": 4.59,
+     "notes": "500,000 – 999,999",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=saving_rates"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 4.75,
+     "annual_effective_rate": 4.85,
+     "notes": "1,000,000 and Above",
+     "source_url": "https://www.dfcc.lk/rates-and-tariff?tab=saving_rates"
+    }
+   ]
+  },
+  "sampath": {
+   "collected": "2026-12-24T23:47:06+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.3,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 2,
+     "interest_rate": 8.25,
+     "annual_effective_rate": 8.54,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.31,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 4,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 11.41,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.99,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 7,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 11.25,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 9.55,
+     "annual_effective_rate": 9.98,
+     "interest_payment": "monthly",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 13,
+     "interest_rate": 10.5,
+     "annual_effective_rate": 10.46,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 13,
+     "interest_rate": 9.9,
+     "annual_effective_rate": 10.37,
+     "interest_payment": "monthly",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 15,
+     "interest_rate": 11.25,
+     "annual_effective_rate": 11.1,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 15,
+     "interest_rate": 10.5,
+     "annual_effective_rate": 11.03,
+     "interest_payment": "monthly",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.25,
+     "annual_effective_rate": 10.68,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.1,
+     "annual_effective_rate": 10.6,
+     "interest_payment": "monthly",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.6,
+     "annual_effective_rate": 10.6,
+     "interest_payment": "annually",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.97,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.5,
+     "annual_effective_rate": 9.95,
+     "interest_payment": "monthly",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.95,
+     "annual_effective_rate": 9.95,
+     "interest_payment": "annually",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 12.0,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 10.23,
+     "interest_payment": "monthly",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 10.25,
+     "annual_effective_rate": 10.25,
+     "interest_payment": "annually",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 12.5,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.5,
+     "annual_effective_rate": 9.96,
+     "interest_payment": "monthly",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "annually",
+     "source_url": "https://www.sampath.lk/rates-and-charges?activeTab=interest-rates-local"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "notes": "Normal Savings Account",
+     "source_url": "https://www.sampath.lk/api/rates-and-charges"
+    }
+   ]
+  },
+  "commercial": {
+   "collected": "2026-07-20T02:29:59+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.3,
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 2,
+     "interest_rate": 8.25,
+     "annual_effective_rate": 8.54,
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.31,
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 4,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.27,
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 9.99,
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 9.55,
+     "annual_effective_rate": 9.98,
+     "interest_payment": "monthly",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.45,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "annually",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.47,
+     "interest_payment": "monthly",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 10.4,
+     "annual_effective_rate": 10.4,
+     "interest_payment": "annually",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 11.5,
+     "annual_effective_rate": 10.38,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.95,
+     "annual_effective_rate": 10.42,
+     "interest_payment": "monthly",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 10.3,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "annually",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 12.0,
+     "annual_effective_rate": 10.3,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.85,
+     "annual_effective_rate": 10.31,
+     "interest_payment": "monthly",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.2,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "annually",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 12.5,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 10.2,
+     "interest_payment": "monthly",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.0,
+     "annual_effective_rate": 2.02,
+     "notes": "Below Rs.50,000/=",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 2.5,
+     "annual_effective_rate": 2.53,
+     "notes": "Rs.50,000/= to Rs.499,999/=",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Rs.500,000/= and above",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "card",
+     "interest_rate": 27.96,
+     "notes": "2.16% a month",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 36,
+     "interest_rate": 13.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs.200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 36,
+     "interest_rate": 13.5,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account.)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 36,
+     "interest_rate": 14.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.0,
+     "notes": "Green Home Loans",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs.200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.5,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account.)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 60,
+     "interest_rate": 15.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 14.5,
+     "notes": "Green Home Loans",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 14.5,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs.200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 15.0,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account.)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 120,
+     "interest_rate": 15.5,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 180,
+     "interest_rate": 15.0,
+     "notes": "Green Home Loans",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 180,
+     "interest_rate": 15.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs.200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 180,
+     "interest_rate": 15.5,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account.)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "housing_loan",
+     "tenure_months": 180,
+     "interest_rate": 16.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 12,
+     "interest_rate": 13.5,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 12,
+     "interest_rate": 14.0,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 12,
+     "interest_rate": 14.5,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 24,
+     "interest_rate": 13.5,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 24,
+     "interest_rate": 14.0,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 24,
+     "interest_rate": 14.5,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 36,
+     "interest_rate": 14.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 36,
+     "interest_rate": 14.5,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 36,
+     "interest_rate": 15.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 48,
+     "interest_rate": 15.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 48,
+     "interest_rate": 15.5,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 48,
+     "interest_rate": 16.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 84,
+     "interest_rate": 16.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 84,
+     "interest_rate": 16.5,
+     "notes": "Premium (For loans obtained by  account holders of Achiever Salary Account, Achiever Current Account, Vibe Savings Account, Flash Digital Bank Account and Anagi Women's Savings Account)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "personal_loan",
+     "tenure_months": 84,
+     "interest_rate": 17.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 12,
+     "interest_rate": 15.5,
+     "notes": "Machinery",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 12,
+     "interest_rate": 12.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 12,
+     "interest_rate": 12.5,
+     "notes": "Premium",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 12,
+     "interest_rate": 13.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 24,
+     "interest_rate": 15.5,
+     "notes": "Machinery",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 24,
+     "interest_rate": 12.5,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 24,
+     "interest_rate": 13.0,
+     "notes": "Premium",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 24,
+     "interest_rate": 13.5,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 36,
+     "interest_rate": 15.5,
+     "notes": "Machinery",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 36,
+     "interest_rate": 13.5,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 36,
+     "interest_rate": 14.0,
+     "notes": "Premium",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 36,
+     "interest_rate": 14.5,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 48,
+     "interest_rate": 16.5,
+     "notes": "Machinery",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 48,
+     "interest_rate": 14.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 48,
+     "interest_rate": 14.5,
+     "notes": "Premium",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 48,
+     "interest_rate": 15.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 60,
+     "interest_rate": 16.5,
+     "notes": "Machinery",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 60,
+     "interest_rate": 14.5,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 60,
+     "interest_rate": 15.0,
+     "notes": "Premium",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 60,
+     "interest_rate": 15.5,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 72,
+     "interest_rate": 15.0,
+     "notes": "Platinum (For loans obtained by employees who earn a monthly salary above Rs 200,000/- or by professionals)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 72,
+     "interest_rate": 15.5,
+     "notes": "Premium",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "leasing",
+     "tenure_months": 72,
+     "interest_rate": 16.0,
+     "notes": "Standard",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 12,
+     "interest_rate": 12.0,
+     "notes": "- 1 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 24,
+     "interest_rate": 13.5,
+     "notes": "- 1 to 2 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 24,
+     "interest_rate": 12.5,
+     "notes": "- 2 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 36,
+     "interest_rate": 13.0,
+     "notes": "- 3 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 36,
+     "interest_rate": 14.0,
+     "notes": "- Up to 3 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 36,
+     "interest_rate": 14.0,
+     "notes": "-Up to 3 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 48,
+     "interest_rate": 14.5,
+     "notes": "- 3 to 4 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 48,
+     "interest_rate": 14.5,
+     "notes": "- 4 - 5 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 48,
+     "interest_rate": 14.5,
+     "notes": "- 4 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.5,
+     "notes": "- 5 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 60,
+     "interest_rate": 14.0,
+     "notes": "-5 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 84,
+     "interest_rate": 15.5,
+     "notes": "- 5 to 7 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 84,
+     "interest_rate": 15.0,
+     "notes": "-7 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 120,
+     "interest_rate": 16.0,
+     "notes": "- 8 to 10 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "education_loan",
+     "tenure_months": 180,
+     "interest_rate": 16.0,
+     "notes": "- 11 to 15 Years",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "tenure_months": 3,
+     "interest_rate": 13.5,
+     "notes": "Short Term Gold Loans -03 Months",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "tenure_months": 6,
+     "interest_rate": 14.0,
+     "notes": "Short Term Gold Loans -06 Months",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "tenure_months": 6,
+     "interest_rate": 15.0,
+     "notes": "Short Term Gold Loans -06 Months Special",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 13.0,
+     "notes": "Agri Pawning",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 13.0,
+     "notes": "Anagi Account Holders (Gold Loans / Overdrafts)",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 13.5,
+     "notes": "General Pawning",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 13.0,
+     "notes": "Gold Investment",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 13.5,
+     "notes": "Gold Overdrafts",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "pawning",
+     "interest_rate": 13.0,
+     "notes": "Remittance Account Holders",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 29.0,
+     "notes": "Casual Excess Rate",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 16.0,
+     "notes": "Overdraft",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    },
+    {
+     "product_type": "overdraft",
+     "interest_rate": 22.0,
+     "notes": "Temporary Overdrafts",
+     "source_url": "https://www.combank.lk/rates-tariff"
+    }
+   ]
+  },
+  "panasia": {
+   "collected": "2026-08-26T00:59:21+00:00",
+   "rates": [
+    {
+     "product_type": "fd",
+     "tenure_months": 1,
+     "interest_rate": 8.0,
+     "annual_effective_rate": 8.3,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 3,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.31,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 4,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.34,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 5,
+     "interest_rate": 9.75,
+     "annual_effective_rate": 10.03,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.5,
+     "annual_effective_rate": 9.73,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 6,
+     "interest_rate": 9.32,
+     "annual_effective_rate": 9.73,
+     "interest_payment": "monthly",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 7,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 11.25,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 10,
+     "interest_rate": 10.5,
+     "annual_effective_rate": 10.59,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 9.0,
+     "annual_effective_rate": 9.0,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.65,
+     "annual_effective_rate": 9.0,
+     "interest_payment": "monthly",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 12,
+     "interest_rate": 8.81,
+     "annual_effective_rate": 9.0,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 13,
+     "interest_rate": 10.75,
+     "annual_effective_rate": 10.7,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.45,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 9.98,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "monthly",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 24,
+     "interest_rate": 10.19,
+     "annual_effective_rate": 10.45,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 30,
+     "interest_rate": 12.5,
+     "annual_effective_rate": 11.49,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.56,
+     "annual_effective_rate": 9.56,
+     "interest_payment": "annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 10.5,
+     "annual_effective_rate": 9.56,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.16,
+     "annual_effective_rate": 9.56,
+     "interest_payment": "monthly",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 36,
+     "interest_rate": 9.34,
+     "annual_effective_rate": 9.56,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.54,
+     "annual_effective_rate": 9.54,
+     "interest_payment": "annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 11.0,
+     "annual_effective_rate": 9.54,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.15,
+     "annual_effective_rate": 9.54,
+     "interest_payment": "monthly",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 48,
+     "interest_rate": 9.33,
+     "annual_effective_rate": 9.54,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.53,
+     "annual_effective_rate": 10.53,
+     "interest_payment": "annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 13.0,
+     "annual_effective_rate": 10.53,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.06,
+     "annual_effective_rate": 10.53,
+     "interest_payment": "monthly",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 60,
+     "interest_rate": 10.27,
+     "annual_effective_rate": 10.53,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 120,
+     "interest_rate": 9.6,
+     "annual_effective_rate": 9.6,
+     "interest_payment": "annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 120,
+     "interest_rate": 15.0,
+     "annual_effective_rate": 9.6,
+     "interest_payment": "at-maturity",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 120,
+     "interest_rate": 10.0,
+     "annual_effective_rate": 10.47,
+     "interest_payment": "monthly",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "fd",
+     "tenure_months": 120,
+     "interest_rate": 9.37,
+     "annual_effective_rate": 9.6,
+     "interest_payment": "semi-annually",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/fixed-deposits/general-fixed-deposits/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "100,000/- and above",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/normal-savings-accounts/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "25,000- to less than 100,000/-",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/normal-savings-accounts/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "5,000- to less than 25,000/-",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/normal-savings-accounts/"
+    },
+    {
+     "product_type": "savings",
+     "interest_rate": 3.0,
+     "annual_effective_rate": 3.04,
+     "notes": "Less than 5,000/-",
+     "source_url": "https://www.pabcbank.com/personal-banking/savings-investments/normal-savings-accounts/"
+    }
+   ]
+  }
+ },
+ "history": [
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "day": "2026-06-17",
+   "rate": 7.5
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "day": "2026-06-17",
+   "rate": 6.75
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.5
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.75
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 8.0
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 8.25
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "boc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "day": "2026-06-17",
+   "rate": 8.0
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 2,
+   "day": "2026-06-17",
+   "rate": 8.25
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "day": "2026-06-17",
+   "rate": 9.0
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 4,
+   "day": "2026-06-17",
+   "rate": 9.0
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "day": "2026-06-17",
+   "rate": 9.75
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 9.55
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 10.0
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 10.0
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 10.45
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 11.0
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 9.95
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 10.4
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 11.5
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 9.85
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 10.3
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 12.0
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 9.75
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "annually",
+   "day": "2026-06-17",
+   "rate": 10.2
+  },
+  {
+   "bank": "commercial",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 12.5
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 2,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.5
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 2,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-23",
+   "rate": 8.25
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 8.5
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-23",
+   "rate": 9.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 5,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 10.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 5,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-23",
+   "rate": 10.5
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 8.75
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-23",
+   "rate": 9.75
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 7,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 10.5
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 7,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-23",
+   "rate": 11.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 9.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-23",
+   "rate": 10.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 11.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 11.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 11.0
+  },
+  {
+   "bank": "seylan",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 12.5
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 8.25
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.5
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 8.0
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.75
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.75
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.25
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 7,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.1
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 7.0
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 4,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 6.85
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 6.75
+  },
+  {
+   "bank": "nsb",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-17",
+   "rate": 6.25
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 8.0
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.0
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.75
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.55
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 10.0
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 10.2
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-08-08",
+   "rate": 10.8
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 10.7
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-08-08",
+   "rate": 11.35
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 11.25
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-08-08",
+   "rate": 12.0
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.55
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 9.75
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 9.95
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 11.0
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.15
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "quarterly",
+   "day": "2026-06-18",
+   "rate": 9.2
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 9.35
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 9.55
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 11.0
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 10.05
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "quarterly",
+   "day": "2026-06-18",
+   "rate": 10.15
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 10.25
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 10.55
+  },
+  {
+   "bank": "hnb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 13.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 10,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 10.5
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 8.65
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 8.81
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 8.25
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-08-25",
+   "rate": 9.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 7.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-25",
+   "rate": 8.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 4,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.5
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 4,
+   "interest_payment": "at-maturity",
+   "day": "2026-08-25",
+   "rate": 10.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 5,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.75
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 8.35
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "monthly",
+   "day": "2026-08-25",
+   "rate": 9.32
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 8.5
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-08-25",
+   "rate": 9.5
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 7,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 10.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 7,
+   "interest_payment": "at-maturity",
+   "day": "2026-08-25",
+   "rate": 11.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 10.03
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "annually",
+   "day": "2026-08-25",
+   "rate": 10.53
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 12.25
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-08-25",
+   "rate": 13.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 120,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 10.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 120,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 9.37
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 120,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 15.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 120,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 9.6
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 13,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 10.75
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.36
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-08-25",
+   "rate": 9.98
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 9.54
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "semi-annually",
+   "day": "2026-08-25",
+   "rate": 10.19
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 9.77
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-08-25",
+   "rate": 10.45
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 10.25
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-08-25",
+   "rate": 11.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 30,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 12.5
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.16
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 9.34
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 9.56
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 10.5
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.15
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 9.33
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "annually",
+   "day": "2026-06-18",
+   "rate": 9.54
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 11.0
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.59
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-08-25",
+   "rate": 10.06
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-18",
+   "rate": 9.79
+  },
+  {
+   "bank": "panasia",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "semi-annually",
+   "day": "2026-08-25",
+   "rate": 10.27
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "day": "2026-06-18",
+   "rate": 13.0
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "day": "2026-06-18",
+   "rate": 11.5
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "day": "2026-06-18",
+   "rate": 12.0
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 8.0
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.2
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.5
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.4
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.75
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 9,
+   "interest_payment": "monthly",
+   "day": "2026-06-18",
+   "rate": 9.35
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 9,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-18",
+   "rate": 9.75
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "day": "2026-06-18",
+   "rate": 10.0
+  },
+  {
+   "bank": "ndb",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "day": "2026-06-18",
+   "rate": 11.0
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 7.25
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 8.5
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.4
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 8.2
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 6.75
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 7.25
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 7.0
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 7.5
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 10.75
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 8.65
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.85
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 8.65
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 10.3
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 8.65
+  },
+  {
+   "bank": "peoples",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 8.65
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 11.25
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 7.75
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 2,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 7.75
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.0
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-25",
+   "rate": 10.0
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.5
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-25",
+   "rate": 10.0
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.5
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-25",
+   "rate": 10.5
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 12.5
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 8.93
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "monthly",
+   "day": "2026-06-25",
+   "rate": 9.92
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.32
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "monthly",
+   "day": "2026-06-25",
+   "rate": 9.8
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.11
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-25",
+   "rate": 10.03
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 11.0
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 12.0
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-19",
+   "rate": 9.95
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.98
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.73
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.84
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.75
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "quarterly",
+   "day": "2026-06-19",
+   "rate": 10.07
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "quarterly",
+   "day": "2026-06-19",
+   "rate": 9.81
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "quarterly",
+   "day": "2026-06-19",
+   "rate": 9.92
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "quarterly",
+   "day": "2026-06-19",
+   "rate": 9.83
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-19",
+   "rate": 10.19
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-19",
+   "rate": 9.93
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "semi-annually",
+   "day": "2026-06-19",
+   "rate": 10.05
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 10.45
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 10.18
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 10.3
+  },
+  {
+   "bank": "dfcc",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 10.2
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 10.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 1,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 8.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 2,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 8.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 2,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-24",
+   "rate": 8.25
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 8.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 3,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-24",
+   "rate": 9.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 4,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 6,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-24",
+   "rate": 9.75
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 7,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 10.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 9.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-24",
+   "rate": 10.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.1
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 12,
+   "interest_payment": "monthly",
+   "day": "2026-07-24",
+   "rate": 9.55
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 13,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 10.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 13,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.9
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 15,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 8.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 15,
+   "interest_payment": "at-maturity",
+   "day": "2026-07-24",
+   "rate": 11.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 15,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 8.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 15,
+   "interest_payment": "monthly",
+   "day": "2026-07-24",
+   "rate": 10.3
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 11.25
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 10.1
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 24,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 10.6
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 11.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 36,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 9.95
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 12.0
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.75
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 48,
+   "interest_payment": "annually",
+   "day": "2026-06-19",
+   "rate": 10.25
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "at-maturity",
+   "day": "2026-06-19",
+   "rate": 12.5
+  },
+  {
+   "bank": "sampath",
+   "product_type": "fd",
+   "tenure_months": 60,
+   "interest_payment": "monthly",
+   "day": "2026-06-19",
+   "rate": 9.5
+  }
+ ]
+}
