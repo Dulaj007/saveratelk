@@ -19,6 +19,13 @@ jobs:
     defaults:
       run:
         working-directory: scraper
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 3s --health-retries 15
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -28,3 +35,6 @@ jobs:
           cache-dependency-path: scraper/requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
+      - run: pytest
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres

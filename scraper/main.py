@@ -1,197 +1,150 @@
 """
-main.py
+Collects the rates of all banks and the figures of the Central Bank, and stores them.
 
-Orchestrator for the SaveRateLK scraper service.
+    python main.py                     all banks
+    python main.py hnb boc             only these
+    python main.py --dry-run hnb       print the rates, needs no database
 
-Entry point for the scheduled GitHub Actions workflow (see
-../.github/workflows/scrape.yml). Iterates every active bank in the
-SCRAPERS registry, runs each bank's scrape() function inside an isolated
-try/except so one broken bank never aborts the rest, validates results,
-stores them in PostgreSQL (Neon), and records a scrape_runs row per bank
-for operational monitoring.
-
-After all banks are processed, runs the CBSL benchmark collector.
-
-Scheduling model: this script is meant to run once every
-config.SCRAPE_INTERVAL_HOURS (24 hours by default), not continuously and
-not on every page view. The web app only ever reads whatever the last
-successful run stored, and displays that row's timestamp as "last
-updated"; pages are also ISR-cached for that same window, so most
-requests never even reach the database. Run it once manually right after
-first setting up the database (so it isn't empty before the first
-scheduled workflow run), then let the workflow take over.
-
-Failure handling: a bank that fails during this run is NOT retried inline.
-The run continues immediately to the next bank. Old data for the failed
-bank just keeps showing in the UI, and exactly one follow-up attempt is
-queued config.RETRY_DELAY_MINUTES later via the pending_retries table,
-picked up by the workflow's second scheduled trigger, which runs
-retry_failed.py instead of this script (see that script for why the retry
-is deliberately a separate run rather than a blocking sleep here). If the
-follow-up retry also fails, no further retry is queued; the bank simply
-waits for the next normal scheduled run.
-
-Usage:
-    python main.py
-
-Safe to run manually at any time in addition to its scheduled runs. All
-inserts are additive (history accumulates); no data is updated or deleted.
-
-Full setup (GitHub Actions workflow, secrets, environment variables) is
-documented in the project README.
+Runs once a day, see ../.github/workflows/scrape.yml. Every run adds new rows, nothing is
+changed or deleted. A bank that fails does not stop the others. Its last rates stay on the
+site with their date, and it gets one more try later (see retry_failed.py).
 """
 
+import argparse
 import logging
+import os
 import sys
-from datetime import datetime, timedelta, timezone
+from dataclasses import dataclass
+from datetime import UTC, datetime, timedelta
 
 from banks import SCRAPERS
 from config import RETRY_DELAY_MINUTES
-from lib.db import get_bank_id, has_pending_retry, insert_pending_retry, insert_rate, insert_scrape_run
+from lib.db import get_bank_id, has_pending_retry, insert_pending_retry, insert_rates, insert_scrape_run
 from lib.validate import filter_valid
 from sources import cbsl
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
-    handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler("scraper.log"),
-    ],
+    handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler("scraper.log", encoding="utf-8")],
 )
 logger = logging.getLogger("main")
 
 
-def _schedule_retry(bank_id: int | None) -> None:
+class NothingFound(Exception):
+    """A page was loaded, but no rate could be read. Mostly the bank has changed its page."""
+
+
+@dataclass
+class Result:
+    name: str
+    records: int = 0
+    error: str | None = None
+
+
+def _run(name: str, bank_id: int | None, collect, retry: bool) -> Result:
     """
-    Queue exactly one follow-up attempt for bank_id (or the CBSL collector,
-    when bank_id is None) config.RETRY_DELAY_MINUTES from now, unless one
-    is already queued.
-
-    Args:
-        bank_id – FK to banks.id, or None for the CBSL collector.
+    Call collect(), which stores its rates and returns how many there were. Writes the outcome
+    to scrape_runs. If it failed and retry is set, one more try is queued.
     """
-    if has_pending_retry(bank_id):
-        return
-    retry_at = datetime.now(timezone.utc) + timedelta(minutes=RETRY_DELAY_MINUTES)
-    insert_pending_retry(bank_id, retry_at)
-    logger.info("Queued a retry for bank_id=%s at %s.", bank_id, retry_at.isoformat())
+    logger.info("--- %s ---", name)
+    started_at = datetime.now(UTC)
+    result = Result(name)
+    try:
+        result.records = collect()
+        if not result.records:
+            raise NothingFound("The page has no rates that can be read. Its layout may have changed.")
+        logger.info("%s: stored %d rates.", name, result.records)
+    except Exception as error:
+        result.error = str(error) or type(error).__name__
+        logger.error("%s failed: %s", name, result.error, exc_info=not isinstance(error, NothingFound))
+
+    insert_scrape_run(
+        bank_id=bank_id,
+        status="failed" if result.error else "ok",
+        records_found=result.records,
+        error_message=result.error,
+        started_at=started_at,
+        finished_at=datetime.now(UTC),
+    )
+    if result.error and retry and not has_pending_retry(bank_id):
+        insert_pending_retry(bank_id, datetime.now(UTC) + timedelta(minutes=RETRY_DELAY_MINUTES))
+    return result
 
 
-def run_bank(code: str, scrape_fn, allow_retry_scheduling: bool = True) -> None:
-    """
-    Execute one bank's scraper, validate results, and store them.
-
-    Wraps the full scrape-validate-store cycle in a try/except so that any
-    failure (network error, changed HTML, parse error, DB error) is caught,
-    logged, and recorded in scrape_runs without affecting other banks.
-
-    Args:
-        code     – Bank short code, e.g. "hnb". Must match a row in banks.
-        scrape_fn – The scrape() callable imported from the bank's module.
-        allow_retry_scheduling – If True (the main scheduled run), a failure
-            queues a one-shot retry. retry_failed.py passes False here so a
-            second failed attempt does not queue yet another retry.
-    """
-    started_at = datetime.now(timezone.utc)
+def run_bank(code: str, retry: bool = True) -> Result | None:
+    """Collect one bank. Returns None if the bank is not active in the database."""
     bank_id = get_bank_id(code)
-
     if bank_id is None:
-        logger.warning("Bank code %r not found in database or is inactive, skipping.", code)
+        logger.warning("%s is not in the database or not active, skipping.", code)
+        return None
+
+    def collect() -> int:
+        records, _rejected = filter_valid(SCRAPERS[code]())
+        if records:
+            insert_rates(records, bank_id)
+        return len(records)
+
+    return _run(code, bank_id, collect, retry)
+
+
+def run_cbsl(retry: bool = True) -> Result:
+    """Collect the national averages of the Central Bank."""
+    return _run("cbsl", None, cbsl.collect, retry)
+
+
+def write_summary(results: list[Result]) -> None:
+    """A table on the page of the GitHub Actions run, so nobody has to read the log."""
+    path = os.getenv("GITHUB_STEP_SUMMARY")
+    if not path:
         return
-
-    logger.info("--- Starting scrape for %s ---", code.upper())
-
-    try:
-        raw_records = scrape_fn()
-        valid_records, rejected = filter_valid(raw_records)
-
-        for record in valid_records:
-            insert_rate(record, bank_id)
-
-        finished_at = datetime.now(timezone.utc)
-        insert_scrape_run(
-            bank_id=bank_id,
-            status="ok",
-            records_found=len(valid_records),
-            error_message=None,
-            started_at=started_at,
-            finished_at=finished_at,
-        )
-        logger.info(
-            "%s: stored %d record(s), rejected %d.",
-            code.upper(), len(valid_records), rejected,
-        )
-
-    except Exception as exc:
-        finished_at = datetime.now(timezone.utc)
-        logger.error("Scrape failed for %s: %s", code.upper(), exc, exc_info=True)
-        insert_scrape_run(
-            bank_id=bank_id,
-            status="failed",
-            records_found=0,
-            error_message=str(exc),
-            started_at=started_at,
-            finished_at=finished_at,
-        )
-        if allow_retry_scheduling:
-            _schedule_retry(bank_id)
+    lines = ["| Bank | Rates | Problem |", "| --- | ---: | --- |"]
+    lines += [f"| {r.name} | {r.records} | {(r.error or '').replace('|', ' ')[:200]} |" for r in results]
+    with open(path, "a", encoding="utf-8") as file:
+        file.write("\n".join(lines) + "\n")
 
 
-def run_cbsl(allow_retry_scheduling: bool = True) -> None:
-    """
-    Run the CBSL benchmark collector, logging any failure without propagating it.
-
-    Records a scrape_runs row with bank_id=NULL, matching the per-bank
-    logging in run_bank(), so CBSL collection failures show up in the same
-    operational log used for monitoring.
-
-    Args:
-        allow_retry_scheduling – See run_bank(); same one-shot retry policy.
-    """
-    logger.info("--- Starting CBSL benchmark collection ---")
-    started_at = datetime.now(timezone.utc)
-
-    try:
-        records_found = cbsl.collect()
-        finished_at = datetime.now(timezone.utc)
-        insert_scrape_run(
-            bank_id=None,
-            status="ok",
-            records_found=records_found,
-            error_message=None,
-            started_at=started_at,
-            finished_at=finished_at,
-        )
-        logger.info("CBSL collection complete: %d indicator(s) stored.", records_found)
-    except Exception as exc:
-        finished_at = datetime.now(timezone.utc)
-        logger.error("CBSL collection failed: %s", exc, exc_info=True)
-        insert_scrape_run(
-            bank_id=None,
-            status="failed",
-            records_found=0,
-            error_message=str(exc),
-            started_at=started_at,
-            finished_at=finished_at,
-        )
-        if allow_retry_scheduling:
-            _schedule_retry(None)
+def dry_run(codes: list[str]) -> int:
+    """Print what would be stored. Used while writing or repairing a bank module."""
+    failed = 0
+    for code in codes:
+        try:
+            records, rejected = filter_valid(SCRAPERS[code]())
+        except Exception as error:
+            print(f"{code}: {error}")
+            failed += 1
+            continue
+        print(f"{code}: {len(records)} rates, {rejected} rejected")
+        for r in records:
+            term = f"{r.tenure_months} months" if r.tenure_months else ""
+            print(f"  {r.product_type:<15}{term:<11}{r.interest_rate:>7.3f}%  {r.interest_payment or '':<14}{r.notes or ''}")
+        failed += not records
+    return 1 if failed else 0
 
 
-def main() -> None:
-    """
-    Run all active bank scrapers followed by the CBSL collector.
-    """
-    logger.info("========== SaveRateLK scrape run started ==========")
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("banks", nargs="*", metavar="bank", help=f"one or more of: {', '.join(SCRAPERS)}")
+    parser.add_argument("--dry-run", action="store_true", help="print the rates instead of storing them")
+    options = parser.parse_args()
+    unknown = set(options.banks) - set(SCRAPERS)
+    if unknown:
+        parser.error(f"unknown bank: {', '.join(sorted(unknown))}")
 
-    for code, scrape_fn in SCRAPERS.items():
-        run_bank(code, scrape_fn)
+    codes = options.banks or list(SCRAPERS)
+    if options.dry_run:
+        return dry_run(codes)
 
-    run_cbsl()
+    results = [result for code in codes if (result := run_bank(code))]
+    if not options.banks:
+        results.append(run_cbsl())
+    write_summary(results)
 
-    logger.info("========== Scrape run complete ==========")
+    failed = [result.name for result in results if result.error]
+    logger.info("Done: %d ok, %d failed %s", len(results) - len(failed), len(failed), failed or "")
+    # One bank being down is normal. If half of them fail, the run should turn red
+    return 1 if len(failed) * 2 >= len(results) else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

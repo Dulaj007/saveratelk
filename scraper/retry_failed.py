@@ -20,7 +20,7 @@ ticks where nothing failed), whereas a separate scheduled run can be
 skipped/cheap independently.
 
 Each due retry is consumed (deleted from pending_retries) before being
-attempted, and is passed allow_retry_scheduling=False, so a second
+attempted, and is passed retry=False, so a second
 failure here does not queue another retry. The bank's last successfully
 stored rates keep showing in the UI either way; this script's only job is
 to give a single bank that had one bad scrape a quick second chance before
@@ -32,19 +32,16 @@ Usage:
 
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from banks import SCRAPERS
 from lib.db import delete_pending_retry, get_bank_code, get_due_retries
-from main import run_bank, run_cbsl
+from main import run_bank, run_cbsl, write_summary
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s %(levelname)-8s %(name)s: %(message)s",
-    handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler("retry.log"),
-    ],
+    handlers=[logging.StreamHandler(sys.stdout)],
 )
 logger = logging.getLogger("retry_failed")
 
@@ -53,30 +50,19 @@ def main() -> None:
     """
     Process every pending_retries row whose retry_at has arrived.
     """
-    due = get_due_retries(datetime.now(timezone.utc))
-    if not due:
-        return
-
-    logger.info("========== Processing %d due retr%s ==========", len(due), "y" if len(due) == 1 else "ies")
-
+    due = get_due_retries(datetime.now(UTC))
+    results = []
     for retry_id, bank_id in due:
         delete_pending_retry(retry_id)
-
         if bank_id is None:
-            logger.info("Retrying CBSL benchmark collection.")
-            run_cbsl(allow_retry_scheduling=False)
+            results.append(run_cbsl(retry=False))
             continue
-
         code = get_bank_code(bank_id)
-        scrape_fn = SCRAPERS.get(code)
-        if scrape_fn is None:
-            logger.warning("Retry queued for bank_id=%s but code %r has no registered scraper.", bank_id, code)
-            continue
-
-        logger.info("Retrying %s.", code.upper())
-        run_bank(code, scrape_fn, allow_retry_scheduling=False)
-
-    logger.info("========== Retry pass complete ==========")
+        if code in SCRAPERS and (result := run_bank(code, retry=False)):
+            results.append(result)
+    if results:
+        write_summary(results)
+    logger.info("Retried %d of %d.", len(results), len(due))
 
 
 if __name__ == "__main__":
