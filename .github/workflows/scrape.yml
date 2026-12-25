@@ -1,24 +1,24 @@
-# Daily rate scrape, replacing the old VPS crontab (every 6h plus a
-# 10-minute retry poll) now that the site reads from Neon via cached
-# pages (web/, revalidate=86400) instead of hitting the database per
-# request. See scraper/config.py's "Scrape scheduling and retry policy"
-# section for the full reasoning.
+# Reads the rates of all banks once a day and stores them in the database.
 #
-# Two triggers instead of one frequent poll: the main scrape once a day,
-# and a single retry check offset by RETRY_DELAY_MINUTES (scraper/config.py)
-# to pick up any bank that failed in the main run. ubuntu-latest's runner
-# image ships Google Chrome pre-installed, which is all Selenium (used for
-# 3 of the 11 banks) needs. webdriver-manager (a scraper dependency)
-# downloads a matching chromedriver at run time.
+# Needs one secret: DATABASE_URL, the connection string of a Postgres database (see README.md).
 name: Daily rate scrape
 
 on:
   schedule:
-    # 00:00 UTC = 05:30 Sri Lanka time. Main scrape.
+    # 00:00 UTC is 05:30 in Sri Lanka
     - cron: "0 0 * * *"
-    # 00:20 UTC. Single retry pass for whatever failed at 00:00.
+    # Gives banks that failed at 00:00 one more try
     - cron: "20 0 * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+
+# Two runs at the same time would store everything twice
+concurrency:
+  group: scrape
+
+permissions:
+  contents: read
+  # For the last step
+  actions: write
 
 jobs:
   scrape:
@@ -27,24 +27,31 @@ jobs:
     defaults:
       run:
         working-directory: scraper
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: scraper/requirements.txt
 
-      - name: Install dependencies
-        run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt
 
-      - name: Main scrape
-        if: github.event.schedule == '0 0 * * *' || github.event_name == 'workflow_dispatch'
+      - name: Read all banks
+        if: github.event.schedule != '20 0 * * *'
         run: python main.py
-        env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
 
-      - name: Retry pass
+      - name: Try failed banks again
         if: github.event.schedule == '20 0 * * *'
         run: python retry_failed.py
+
+      # GitHub switches off a schedule when a repository has had no commits for 60 days, and the
+      # site then shows old rates. Switching the workflow on again, even if it is on, starts the
+      # 60 days from the beginning.
+      - name: Keep the schedule alive
+        if: always()
+        run: gh api --method PUT "repos/$GITHUB_REPOSITORY/actions/workflows/scrape.yml/enable"
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GH_TOKEN: ${{ github.token }}
