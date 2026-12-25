@@ -1,6 +1,7 @@
 import pytest
 
 import main
+from lib import http
 from lib.db import normalize_dsn
 from lib.models import RateRecord
 from lib.validate import filter_valid
@@ -74,3 +75,12 @@ def test_the_run_turns_red_when_half_of_the_banks_fail(database, monkeypatch, tm
     monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(tmp_path / "summary.md"))
     assert main.main() == code
     assert (tmp_path / "summary.md").read_text(encoding="utf-8").count("\n") == 6
+
+
+def test_a_check_for_browsers_is_named_as_the_reason(monkeypatch):
+    answer = http.Response()
+    answer.status_code, answer._content = 202, b""
+    answer.headers["x-amzn-waf-action"] = "challenge"
+    monkeypatch.setattr(http.requests, "get", lambda *_, **__: answer)
+    with pytest.raises(http.BotCheck, match="check for browsers"):
+        http.fetch("https://bank.example/rates", delay=0)

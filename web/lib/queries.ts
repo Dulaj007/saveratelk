@@ -25,9 +25,13 @@ const BANKS = `
   WHERE b.is_active
   ORDER BY b.name`;
 
+/** Old readings of cards can be per month. No card has a yearly rate this low, so they are easy to tell apart. */
+const HIGHEST_MONTHLY_CARD_RATE = 6;
+
 const RATES = `
   SELECT DISTINCT b.code AS bank, r.product_type AS product, r.tenure_months AS months,
-    r.interest_rate::float8 AS rate, r.annual_effective_rate::float8 AS effective,
+    (CASE WHEN r.product_type = 'card' AND r.interest_rate < ${HIGHEST_MONTHLY_CARD_RATE}
+      THEN r.interest_rate * 12 ELSE r.interest_rate END)::float8 AS rate, r.annual_effective_rate::float8 AS effective,
     r.min_deposit::float8 AS min, r.interest_payment AS payout, r.notes, r.source_url AS source
   FROM rates r
   JOIN (${LAST_RUNS}) l ON l.bank_id = r.bank_id AND r.scraped_at BETWEEN l.started_at AND l.finished_at
