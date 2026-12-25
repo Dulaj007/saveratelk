@@ -6,11 +6,9 @@ Scraper for Bank of Ceylon (BOC) interest rates.
 Target: https://www.boc.lk/rates-tariff
 Method: static HTML (requests + BeautifulSoup)
 
-BOC publishes its rates page in three languages per cell (Sinhala, Tamil,
-English concatenated with no separator inside each <td>). The English
-segment is always last and is the only part written in the ASCII range,
-so it can be isolated with a trailing-ASCII regex rather than guessing at
-delimiters between scripts.
+BOC publishes its rates page in three languages per cell (Sinhala, Tamil and
+English, with no separator inside each <td>). English is the only part written
+in the ASCII range, see _extract_english().
 
 The page has dozens of tables sharing the class "ck-table-resized" (FX
 rates, treasury bills, loans, etc.). The fixed deposit table and the
@@ -48,9 +46,8 @@ from lib.robots import is_allowed
 BANK_CODE = "boc"
 RATES_URL = "https://www.boc.lk/rates-tariff"
 
-# Matches a trailing run of ASCII (plus non-breaking space) characters,
-# which isolates the English segment of a Sinhala/Tamil/English cell.
-_ENGLISH_TAIL = re.compile(r"[\x00-\x7F\xa0]+$")
+# Runs of characters that English text uses, including typographic dashes and quotes.
+_ENGLISH_RUN = re.compile(r"[\x00-\x7F\xa0\u2010-\u201f]+")
 
 # Matches a tenure number followed by "Month(s)" or "Year(s)".
 _TENURE_PATTERN = re.compile(r"(\d+)\s*(Month|Year)s?\b", re.IGNORECASE)
@@ -61,14 +58,29 @@ _RATE_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*%")
 
 def _extract_english(cell_text: str) -> str:
     """
-    Return the trailing English segment of a trilingual table cell.
+    Return the English part of a trilingual table cell.
 
-    BOC writes each cell as Sinhala + Tamil + English with no delimiter.
-    Since Sinhala and Tamil characters fall outside the ASCII range, the
-    longest trailing run of ASCII characters is the English text.
+    Older tables have English at the end of a cell, newer ones at the start, always without
+    a separator. The other two languages only leave short ASCII pieces such as "10" or "5.0",
+    so the longest piece with letters is the English text.
     """
-    match = _ENGLISH_TAIL.search(cell_text)
-    return match.group(0).strip() if match else cell_text.strip()
+    runs = [run.strip() for run in _ENGLISH_RUN.findall(cell_text)]
+    worded = [run for run in runs if re.search(r"[A-Za-z]{2}", run)]
+    if not worded:
+        return cell_text.strip()
+    english = max(worded, key=len)
+    # "BOC Housing Loan BOC" + Sinhala: the second "BOC" starts the translation
+    return english.removesuffix(" BOC") if english.startswith("BOC ") else english
+
+
+def _longest_term(period: str) -> int | None:
+    """
+    "10 years to 15 Years" -> 180, "Above 5 Years and Upto 7 Years" -> 84.
+    "Above 15 years" has no upper end -> None.
+    """
+    years = [int(number) for number in re.findall(r"(\d+)\s*years?", period, re.IGNORECASE)]
+    open_end = "above" in period.lower() and len(years) < 2
+    return max(years) * 12 if years and not open_end else None
 
 
 def _parse_tenure_and_payment(english_text: str) -> tuple[int | None, str | None, str | None]:
@@ -290,6 +302,7 @@ def _parse_personal_loan_table(table) -> list[RateRecord]:
                 product_type="personal_loan",
                 interest_rate=float(rate),
                 source_url=RATES_URL,
+                tenure_months=_longest_term(phrase),
                 notes=f"{scheme_label}: {phrase.strip()}",
             ))
     return records
@@ -368,15 +381,12 @@ def _parse_housing_loan_table(table) -> list[RateRecord]:
             continue
         notes = f"{current_type}: {period_label}" if current_type else (period_label or None)
 
-        tenure_match = _TENURE_PATTERN.search(period_label)
-        tenure_months = int(tenure_match.group(1)) * 12 if tenure_match else None
-
         records.append(RateRecord(
             bank_code=BANK_CODE,
             product_type="housing_loan",
             interest_rate=float(rate_match.group(1)),
             source_url=RATES_URL,
-            tenure_months=tenure_months,
+            tenure_months=_longest_term(period_label),
             notes=notes,
         ))
     return records

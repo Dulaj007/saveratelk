@@ -1,157 +1,94 @@
 """
-banks/nationstrust.py
+Nations Trust Bank.
 
-Scraper for Nations Trust Bank (NTB) savings account interest rates.
+Fixed deposits and savings accounts are plain HTML tables on two pages. (The PDF that was read
+before gets a new address with every change, and has no deposits anymore.)
 
-Target: the bank's published "Interest Rates" PDF, linked from
-         https://www.nationstrust.com/rates-tariffs
-Method: PDF (requests + pdfplumber)
-
-This is the project's PDF-parsing bank: of the originally suggested PDF
-candidates (NDB, Cargills, Nations Trust), NDB and Cargills have since
-migrated to plain HTML rate pages, and NTB's PDF turned out to cover savings
-accounts, investment plans, and loans rather than tenor-based fixed
-deposits. Only the savings account section is scraped here; investment
-plans and loans don't fit the project's product_type model and are skipped.
-
-The PDF's text layout interleaves footnote text between data rows for one
-sub-table (multi-tier bonus interest), so a per-line parser is not reliable.
-Instead, lines are accumulated into a rolling buffer until a "<rate>%"
-pattern appears; everything before it becomes that row's label, and a
-second percentage immediately following (separated only by whitespace) is
-read as the AER. This naturally re-joins rows pdfplumber split across lines
-(e.g. a product name on one line and its rate on the next) while skipping
-plain prose lines that contain no percentage at all.
-
-A product name carries forward from the line that introduces it (the part
-of a label before the word "Tier") to subsequent tier-only rows, mirroring
-the rowspan-tracking approach used for banks whose HTML omits a repeated
-label. The bonus-interest sub-table on this page interleaves enough stray
-text that this carry-forward is occasionally imprecise for a couple of
-rows; the rate and AER values themselves remain correct, only the row's
-descriptive label is occasionally noisier than ideal.
+Fixed deposits have one column for each term, and cells like "9.55% (AER 9.98)". The currency
+is only written in the first row of its block, so it is carried forward. Only LKR is kept.
 """
 
-import io
 import re
 
-import pdfplumber
+from bs4 import BeautifulSoup
 
 from lib.http import fetch
 from lib.models import RateRecord
 from lib.robots import is_allowed
 
 BANK_CODE = "nationstrust"
-RATES_PAGE_URL = "https://www.nationstrust.com/rates-tariffs"
-PDF_URL = "https://assets.nationstrust.com/2284/_Interest-Rates-Updated-as-of-05.06.2026-.pdf"
+DEPOSITS_URL = "https://www.nationstrust.com/deposit-interest-rates"
+SAVINGS_URL = "https://www.nationstrust.com/savings-rates"
 
-# Stop reading once this heading is reached: everything after it is
-# investment plans / money market / loans, outside this module's scope.
-_STOP_HEADING = "Nations Tax Planner"
-
-# The table header line on page 2, carrying no rate data of its own; must
-# be skipped explicitly or it pollutes the first data row's label.
-_TABLE_HEADER = "Savings Deposits Description Rate AER"
-
-# A rate, optionally followed immediately (just whitespace) by an AER.
-_RATE_AER_PATTERN = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*(?:(\d+(?:\.\d+)?)\s*%)?")
-
-# A plausible product-name prefix: starts with a letter and contains no
-# parenthesis. Footnote fragments that wrap onto a tier's line (e.g. the
-# tail end of "(Bonus interest is computed in ... base rate)") always
-# contain an unmatched "(" or ")" and must not be mistaken for a new
-# product name, or the running current_product tracker loses its place.
-_PLAUSIBLE_PRODUCT = re.compile(r"^[A-Za-z][^()]*$")
+_MONTHS = re.compile(r"(\d+)\s*Months?", re.IGNORECASE)
+_RATE = re.compile(r"(\d+(?:\.\d+)?)\s*%(?:\s*\(AER\s*(\d+(?:\.\d+)?))?", re.IGNORECASE)
+_PAYMENTS = {"maturity": "at-maturity", "monthly": "monthly", "annually": "annually"}
 
 
-def _iter_savings_lines(pdf_bytes: bytes):
-    """
-    Yield text lines from the PDF's savings-deposits section (pages 2 and
-    3), stopping once _STOP_HEADING is reached.
-    """
-    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
-        for page in pdf.pages[1:3]:
-            text = page.extract_text() or ""
-            for line in text.split("\n"):
-                stripped = line.strip()
-                if stripped == _STOP_HEADING:
-                    return
-                if stripped == _TABLE_HEADER:
-                    continue
-                yield line
+def _cells(row) -> list[str]:
+    return [cell.get_text(" ", strip=True) for cell in row.find_all(["td", "th"])]
 
 
-def _parse_savings_lines(lines) -> list[RateRecord]:
-    """
-    Parse savings-section lines into RateRecord objects using the rolling
-    buffer / carry-forward product name strategy described in the module
-    docstring.
-    """
+def parse_deposits(html: str) -> list[RateRecord]:
     records = []
-    current_product = None
-    buffer = ""
-
-    for line in lines:
-        buffer = f"{buffer} {line.strip()}".strip()
-        match = _RATE_AER_PATTERN.search(buffer)
-        if not match:
+    for table in BeautifulSoup(html, "html.parser").find_all("table"):
+        rows = [_cells(row) for row in table.find_all("tr")]
+        if not rows or rows[0][:1] != ["Currency"]:
             continue
+        terms = [_MONTHS.search(label) for label in rows[0][2:]]
+        currency = None
+        for cells in rows[1:]:
+            if len(cells) == len(rows[0]):
+                currency, *cells = cells
+            if currency != "LKR" or not cells:
+                continue
+            payment = next((value for word, value in _PAYMENTS.items() if word in cells[0].lower()), None)
+            for term, cell in zip(terms, cells[1:], strict=False):
+                rate = _RATE.search(cell)
+                if not term or not rate:
+                    continue
+                records.append(RateRecord(
+                    bank_code=BANK_CODE,
+                    product_type="fd",
+                    interest_rate=float(rate.group(1)),
+                    source_url=DEPOSITS_URL,
+                    tenure_months=int(term.group(1)),
+                    annual_effective_rate=float(rate.group(2)) if rate.group(2) else None,
+                    interest_payment=payment,
+                ))
+    return records
 
-        label = buffer[: match.start()].strip()
-        rate = float(match.group(1))
-        aer = float(match.group(2)) if match.group(2) else None
 
-        if "Tier" in label:
-            prefix, tier_desc = label.split("Tier", 1)
-            prefix = prefix.strip()
-            descriptor = f"Tier{tier_desc}".strip()
-            if prefix and _PLAUSIBLE_PRODUCT.match(prefix):
-                current_product = prefix
-        else:
-            descriptor = label
-            if label and _PLAUSIBLE_PRODUCT.match(label):
-                current_product = label
-
-        buffer = buffer[match.end():]
-
-        # The "Nations Max" bonus-interest tiers express a bonus as a
-        # percentage of the base rate, not an absolute interest rate (e.g.
-        # "60.00%" bonus -> an actual yield of 4.07% AER, shown alongside
-        # it). Including the bonus figure as interest_rate would be wrong
-        # even where it happens to fall inside the sane-rate bounds; only
-        # the AER on these rows reflects what the customer actually earns.
-        if current_product and "bonus" in current_product.lower() and "Tier" in label:
-            continue
-
-        if current_product and descriptor and descriptor != current_product:
-            notes = f"{current_product} - {descriptor}"
-        else:
-            notes = current_product or descriptor or None
-
-        records.append(RateRecord(
-            bank_code=BANK_CODE,
-            product_type="savings",
-            interest_rate=rate,
-            source_url=PDF_URL,
-            annual_effective_rate=aer,
-            notes=notes,
-        ))
-
+def parse_savings(html: str) -> list[RateRecord]:
+    """Product, tier, balance, rate, effective rate. The product is only in the first row of its tiers."""
+    records = []
+    for table in BeautifulSoup(html, "html.parser").find_all("table"):
+        product = None
+        for cells in (_cells(row) for row in table.find_all("tr")):
+            if len(cells) == 5:
+                product, *cells = cells
+            if len(cells) != 4 or not product or "foreign currency" in product.lower():
+                continue
+            _tier, balance, rate_text, effective_text = cells
+            rate = _RATE.search(rate_text)
+            effective = _RATE.search(effective_text)
+            if not rate:
+                continue
+            records.append(RateRecord(
+                bank_code=BANK_CODE,
+                product_type="savings",
+                interest_rate=float(rate.group(1)),
+                source_url=SAVINGS_URL,
+                annual_effective_rate=float(effective.group(1)) if effective else None,
+                notes=f"{product} - {balance}" if balance else product,
+            ))
     return records
 
 
 def scrape() -> list[RateRecord]:
-    """
-    Download Nations Trust Bank's published interest rates PDF and parse
-    the savings account section.
-
-    Returns:
-        A list of RateRecord objects covering retail savings account
-        tiers. Returns an empty list if the page is disallowed by
-        robots.txt.
-    """
-    if not is_allowed(PDF_URL):
-        return []
-
-    response = fetch(PDF_URL)
-    return _parse_savings_lines(_iter_savings_lines(response.content))
+    records: list[RateRecord] = []
+    if is_allowed(DEPOSITS_URL):
+        records += parse_deposits(fetch(DEPOSITS_URL).text)
+    if is_allowed(SAVINGS_URL):
+        records += parse_savings(fetch(SAVINGS_URL).text)
+    return records

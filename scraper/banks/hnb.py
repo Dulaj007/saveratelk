@@ -1,35 +1,15 @@
 """
-banks/hnb.py
+Hatton National Bank.
 
-Scraper for Hatton National Bank (HNB) interest rates.
+https://www.hnb.lk/interest-rates is drawn by JavaScript, but the numbers come from a public
+JSON address that the page asks itself. It is a tree of categories, sub categories and
+"divisions". Each division has one table, stored as JSON inside a string:
 
-Target: https://www.hnb.lk/interest-rates
-Method: static HTML page is a JavaScript-rendered single-page app (React),
-but the rate tables are sourced from a public JSON API the page itself
-calls client-side: https://venus.hnb.lk/api/get_interest_rates_contents.
-Calling that API directly with plain HTTP avoids the cost and fragility of
-browser automation entirely. Confirmed by inspecting the page's network
-requests rather than assuming the rendered DOM had to be scraped.
+    {"columns": ["Period", "Monthly", ..., "Maturity", "Annual Effective Rate"],
+     "rows": [["12 Months", "9.55%", ..., "10.00%", "10.00%"]]}
 
-The API returns a tree of category -> sub_category -> named rate blocks,
-each holding a JSON-encoded table (columns + rows) as a string within the
-"data" field. The Fixed Deposits block uses a wide format (one column per
-payment frequency: Monthly, Quarterly, Semi Annually, Annually, Maturity);
-each non-empty cell in a row becomes its own RateRecord, since a single FD
-tenure can be offered at several different payment frequencies and rates.
-
-The "Loans" category's "HNB Home Loans" and "Personal Loan" blocks share
-that same wide format (Type | Tenure | rate-column, rate-column...), one
-row per tenure with several customer-segment rate columns. Some rows are
-"Floating" type and quote a margin like "AWPLR + 2.50%" with no flat
-number. Only "Fixed" rows are scraped, via the same type_filter approach.
-"Education Loans" is a flatter Period(years) | Rate-with-grace |
-Rate-without-grace table; "Pawning" (its own top-level category, not under
-"Loans") is a plain Facility Amount | Interest Rate table. HNB's "Leasing"
-category tables (General Leasing, Brand New/EV, Solar) only ever publish
-a monthly rental-per-Rs.100,000 schedule, never a flat interest rate, so
-no "leasing" records are produced from this API; no card or overdraft
-rate is published here either.
+Loans with a floating rate are only given as "AWPLR + 2.50%", and leasing only as a monthly
+rental. Neither is an interest rate, so both are left out.
 """
 
 import json
@@ -41,285 +21,183 @@ from lib.robots import is_allowed
 
 BANK_CODE = "hnb"
 RATES_URL = "https://www.hnb.lk/interest-rates"
-API_URL   = "https://venus.hnb.lk/api/get_interest_rates_contents"
+API_URL = "https://venus.hnb.lk/api/get_interest_rates_contents"
 
-_TENURE_PATTERN = re.compile(r"(?<![\d.])(\d+)\s*Months?\b", re.IGNORECASE)
-_RATE_PATTERN   = re.compile(r"(\d+(?:\.\d+)?)")
-_YEARS_PATTERN  = re.compile(r"(\d+)")
+_MONTHS = re.compile(r"(\d+)\s*Months?\b", re.IGNORECASE)
+_PERCENT = re.compile(r"(\d+(?:\.\d+)?)\s*%")
+_MINIMUM = re.compile(r"minimum (?:initial )?deposit[^\d]*(\d[\d,]*)", re.IGNORECASE)
 
-# Maps the Fixed Deposits table's payment-frequency column headers to the
-# normalised interest_payment values used across all bank modules.
-_PAYMENT_COLUMN_MAP = {
-    "monthly":       "monthly",
-    "quarterly":     "quarterly",
+_PAYMENTS = {
+    "monthly": "monthly",
+    "quarterly": "quarterly",
     "semi annually": "semi-annually",
-    "annually":      "annually",
-    "maturity":      "at-maturity",
+    "annually": "annually",
+    "maturity": "at-maturity",
+    "rate": "at-maturity",  # Special deposits have one rate only
 }
 
-
-def _find_block(api_data: dict, category_name: str, title: str) -> dict | None:
-    """
-    Locate a named rate block (e.g. title="Fixed Deposits Interest Rates")
-    within a top-level category (e.g. category_name="Savings") in the API
-    response tree.
-    """
-    for category in api_data.get("data", []):
-        if category.get("name") != category_name:
-            continue
-        for sub_category in category.get("interest_rate_sub_category", []):
-            for division in sub_category.get("sub_category_division_approved", []):
-                if division.get("title", "").strip() == title:
-                    return division
-    return None
+# Title of the division -> notes that tell the offer apart from the normal one
+_DEPOSITS = {
+    "Fixed Deposits": None,
+    "Special Fixed Deposits": "Special offer, cannot be renewed",
+    "Senior Citizen Fixed Deposits": "Senior Citizens rate",
+}
+# Tables with one row for each account, or one row for each balance of the same account
+_ACCOUNTS = ["Savings Accounts", "Net Saver Savings Account (E-Savings)", "Money Market Savings"]
+_TIERED_ACCOUNTS = ["HNB Savings +", "E-Saver +"]
+_LOANS = {"HNB Home Loans": "housing_loan", "Personal Loan": "personal_loan"}
 
 
-def _parse_table(division: dict) -> dict | None:
-    """
-    Extract the {"columns": [...], "rows": [...]} table from a rate block's
-    table_data_approved entry. Returns None if the block has no table data.
-    """
-    entries = division.get("table_data_approved", [])
-    if not entries:
-        return None
-    return json.loads(entries[0]["data"])
+def _tables(data: dict) -> dict[str, dict]:
+    """English tables by title. If a title is used twice, the first one with percentages counts."""
+    found: dict[str, dict] = {}
+    for category in data["data"]:
+        for sub_category in category["subCategories"]:
+            for division in sub_category["divisions"]:
+                title = division["en"]["title"].strip()
+                for entry in division.get("tableData") or []:
+                    table = json.loads(entry["en"])
+                    if title not in found and "%" in entry["en"]:
+                        found[title] = table
+    return found
 
 
-def _parse_fd_table(table: dict) -> list[RateRecord]:
-    """
-    Parse the wide-format Fixed Deposits table into RateRecord objects, one
-    per non-empty (tenure, payment frequency) cell.
-    """
+def _minimums(data: dict) -> dict[str, float]:
+    """Smallest deposits by title, from descriptions like "Minimum initial deposit amount is Rs. 500,000/-"."""
+    found = {}
+    for category in data["data"]:
+        for sub_category in category["subCategories"]:
+            for division in sub_category["divisions"]:
+                match = _MINIMUM.search(division["en"].get("description") or "")
+                if match:
+                    found[division["en"]["title"].strip()] = float(match.group(1).replace(",", ""))
+    return found
+
+
+def _percent(cell: str) -> float | None:
+    match = _PERCENT.search(cell)
+    return float(match.group(1)) if match and "awplr" not in cell.lower() else None
+
+
+def _deposits(table: dict, notes: str | None, minimum: float | None = None) -> list[RateRecord]:
+    """One row for each term, and one column for each way of paying the interest."""
+    columns = [column.strip().lower() for column in table["columns"]]
+    effective = next((i for i, column in enumerate(columns) if "effective" in column or column == "aer"), None)
     records = []
-    columns = [c.strip().lower() for c in table["columns"]]
-
-    # Identify which column index holds the tenure and which hold rates per
-    # payment frequency, and which (if any) holds the overall AER.
-    payment_columns = {
-        i: _PAYMENT_COLUMN_MAP[col]
-        for i, col in enumerate(columns)
-        if col in _PAYMENT_COLUMN_MAP
-    }
-    aer_index = next((i for i, col in enumerate(columns) if "effective" in col), None)
-
     for row in table["rows"]:
-        tenure_match = _TENURE_PATTERN.search(row[0])
-        if not tenure_match:
+        months = _MONTHS.search(row[0])
+        if not months:
             continue
-        tenure_months = int(tenure_match.group(1))
-
-        aer = None
-        if aer_index is not None:
-            aer_match = _RATE_PATTERN.search(row[aer_index])
-            if aer_match:
-                aer = float(aer_match.group(1))
-
-        for col_index, payment in payment_columns.items():
-            cell = row[col_index].strip()
-            if cell in ("", "-"):
+        for i, column in enumerate(columns):
+            rate = _percent(row[i]) if column in _PAYMENTS else None
+            if rate is None:
                 continue
-            rate_match = _RATE_PATTERN.search(cell)
-            if not rate_match:
-                continue
-
+            payment = _PAYMENTS[column]
             records.append(RateRecord(
                 bank_code=BANK_CODE,
                 product_type="fd",
-                interest_rate=float(rate_match.group(1)),
+                interest_rate=rate,
                 source_url=RATES_URL,
-                tenure_months=tenure_months,
-                annual_effective_rate=aer,
+                tenure_months=int(months.group(1)),
+                # The effective rate in the table belongs to deposits that pay at the end
+                annual_effective_rate=_percent(row[effective]) if effective and payment == "at-maturity" else None,
+                min_deposit=minimum,
                 interest_payment=payment,
+                notes=notes,
             ))
     return records
 
 
-def _parse_savings_table(table: dict) -> list[RateRecord]:
-    """
-    Parse the Savings Accounts Interest Rates table into RateRecord objects,
-    one per named account type. Columns: account type | Rate | AER.
-    """
+def _savings(table: dict, account: str | None = None, minimum: float | None = None) -> list[RateRecord]:
+    """Name or balance, rate, effective rate."""
     records = []
-    for row in table["rows"]:
-        if len(row) < 2:
+    for label, rate_text, *rest in table["rows"]:
+        rate = _percent(rate_text)
+        if rate is None:
             continue
-        label = row[0].strip()
-        rate_match = _RATE_PATTERN.search(row[1])
-        if not rate_match:
-            continue
-        aer = None
-        if len(row) > 2:
-            aer_match = _RATE_PATTERN.search(row[2])
-            if aer_match:
-                aer = float(aer_match.group(1))
-
+        label = " ".join(label.split())
         records.append(RateRecord(
             bank_code=BANK_CODE,
             product_type="savings",
-            interest_rate=float(rate_match.group(1)),
+            interest_rate=rate,
             source_url=RATES_URL,
-            annual_effective_rate=aer,
-            notes=label or None,
+            annual_effective_rate=_percent(rest[0]) if rest else None,
+            min_deposit=minimum,
+            notes=f"{account} - {label}" if account else label,
         ))
     return records
 
 
-def _parse_dual_rate_loan_table(
-    table: dict, product_type: str, type_filter: str | None = None
-) -> list[RateRecord]:
-    """
-    Parse a Type | Tenure | rate-column... loan table (HNB Home Loans,
-    Personal Loan) into RateRecord objects, one per (row, rate column).
-    If type_filter is given, only rows whose Type cell matches it
-    (case-insensitive) are kept, used to skip "Floating" rows, which
-    quote a margin like "AWPLR + 2.50%" with no flat number to scrape.
-    """
+def _loans(table: dict, product_type: str) -> list[RateRecord]:
+    """Type, term, and one rate for each group of customers."""
     records = []
-    columns = table["columns"]
-    for row in table["rows"]:
-        if len(row) < 3:
+    for loan_type, term, *rates in table["rows"]:
+        if loan_type.strip().lower() != "fixed":
             continue
-        loan_type = row[0].strip()
-        if type_filter is not None and loan_type.lower() != type_filter:
-            continue
-
-        tenure_text = row[1].strip()
-        tenure_match = _YEARS_PATTERN.search(tenure_text)
-        tenure_months = int(tenure_match.group(1)) * 12 if tenure_match else None
-
-        for col_index in range(2, len(row)):
-            cell = row[col_index].strip()
-            if not cell or cell == "-" or "awplr" in cell.lower():
+        years = re.findall(r"\d+", term)
+        for customers, cell in zip(table["columns"][2:], rates, strict=False):
+            rate = _percent(cell)
+            if rate is None or not years:
                 continue
-            rate_match = _RATE_PATTERN.search(cell)
-            if not rate_match:
-                continue
-
+            group = "salary to HNB" if "salary smart/" in customers.lower() else "other customers"
             records.append(RateRecord(
                 bank_code=BANK_CODE,
                 product_type=product_type,
-                interest_rate=float(rate_match.group(1)),
+                interest_rate=rate,
                 source_url=RATES_URL,
-                tenure_months=tenure_months,
-                notes=f"{tenure_text}: {columns[col_index].strip()}" if col_index < len(columns) else tenure_text,
+                tenure_months=int(years[-1]) * 12,
+                notes=f"{term.strip()}, {group}",
             ))
     return records
 
 
-def _parse_education_loan_table(table: dict) -> list[RateRecord]:
-    """
-    Parse the Education Loans table (Period (years) | Rate During Grace
-    Period | Rate Without Grace Period) into RateRecord objects, one per
-    (row, rate column). Both the grace and non-grace rate are genuine
-    published numbers, kept as separate records distinguished by notes.
-    Cells reading "-" (not offered at that period) are skipped.
-    """
+def _education(table: dict) -> list[RateRecord]:
     records = []
-    columns = table["columns"]
-    for row in table["rows"]:
-        if len(row) < 2:
-            continue
-        period_text = row[0].strip()
-        tenure_match = _YEARS_PATTERN.search(period_text)
-        tenure_months = int(tenure_match.group(1)) * 12 if tenure_match else None
-
-        for col_index in range(1, len(row)):
-            cell = row[col_index].strip()
-            if not cell or cell == "-":
+    for term, *rates in table["rows"]:
+        years = re.findall(r"\d+", term)
+        for grace, cell in zip(("with grace period", "without grace period"), rates, strict=False):
+            rate = _percent(cell)
+            if rate is None or not years:
                 continue
-            rate_match = _RATE_PATTERN.search(cell)
-            if not rate_match:
-                continue
-
             records.append(RateRecord(
                 bank_code=BANK_CODE,
                 product_type="education_loan",
-                interest_rate=float(rate_match.group(1)),
+                interest_rate=rate,
                 source_url=RATES_URL,
-                tenure_months=tenure_months,
-                notes=columns[col_index].strip() if col_index < len(columns) else None,
+                tenure_months=int(years[-1]) * 12,
+                notes=f"{term.strip()}, {grace}",
             ))
     return records
 
 
-def _parse_pawning_table(table: dict) -> list[RateRecord]:
-    """
-    Parse the Pawning table (Facility Amount (LKR) | Interest Rate) into
-    RateRecord objects, one per facility-amount tier.
-    """
-    records = []
-    for row in table["rows"]:
-        if len(row) < 2:
-            continue
-        label = row[0].strip()
-        rate_match = _RATE_PATTERN.search(row[1])
-        if not rate_match:
-            continue
-
-        records.append(RateRecord(
-            bank_code=BANK_CODE,
-            product_type="pawning",
-            interest_rate=float(rate_match.group(1)),
-            source_url=RATES_URL,
-            notes=label or None,
-        ))
+def parse(data: dict) -> list[RateRecord]:
+    tables = _tables(data)
+    minimums = _minimums(data)
+    records: list[RateRecord] = []
+    for title, notes in _DEPOSITS.items():
+        if title in tables:
+            records += _deposits(tables[title], notes, minimums.get(title))
+    for title in _ACCOUNTS:
+        if title in tables:
+            records += _savings(tables[title], minimum=minimums.get(title))
+    for title in _TIERED_ACCOUNTS:
+        if title in tables:
+            records += _savings(tables[title], title)
+    for title, product_type in _LOANS.items():
+        if title in tables:
+            records += _loans(tables[title], product_type)
+    if "Education Loans" in tables:
+        records += _education(tables["Education Loans"])
+    if "Pawning" in tables:
+        records += [
+            RateRecord(bank_code=BANK_CODE, product_type="pawning", interest_rate=rate, source_url=RATES_URL, notes=label.strip())
+            for label, cell in tables["Pawning"]["rows"]
+            if (rate := _percent(cell)) is not None
+        ]
     return records
 
 
 def scrape() -> list[RateRecord]:
-    """
-    Fetch and parse HNB's published interest rates via the bank's own JSON
-    API (the same endpoint its React rates page calls client-side).
-
-    Returns:
-        A list of RateRecord objects covering the standard Fixed Deposits
-        ladder, Savings Accounts Interest Rates, and whichever of Home
-        Loans, Personal Loan, Education Loans and Pawning the API
-        publishes a flat rate for. Returns an empty list if the page is
-        disallowed by robots.txt or if no blocks are found.
-    """
     if not is_allowed(API_URL):
         return []
-
-    response = fetch(API_URL)
-    api_data = response.json()
-
-    records: list[RateRecord] = []
-
-    fd_division = _find_block(api_data, "Savings", "Fixed Deposits Interest Rates")
-    if fd_division is not None:
-        fd_table = _parse_table(fd_division)
-        if fd_table is not None:
-            records.extend(_parse_fd_table(fd_table))
-
-    savings_division = _find_block(api_data, "Savings", "Savings Accounts Interest Rates")
-    if savings_division is not None:
-        savings_table = _parse_table(savings_division)
-        if savings_table is not None:
-            records.extend(_parse_savings_table(savings_table))
-
-    home_loan_division = _find_block(api_data, "Loans", "HNB Home Loans")
-    if home_loan_division is not None:
-        home_loan_table = _parse_table(home_loan_division)
-        if home_loan_table is not None:
-            records.extend(_parse_dual_rate_loan_table(home_loan_table, "housing_loan", type_filter="fixed"))
-
-    personal_loan_division = _find_block(api_data, "Loans", "Personal Loan")
-    if personal_loan_division is not None:
-        personal_loan_table = _parse_table(personal_loan_division)
-        if personal_loan_table is not None:
-            records.extend(_parse_dual_rate_loan_table(personal_loan_table, "personal_loan", type_filter="fixed"))
-
-    education_loan_division = _find_block(api_data, "Loans", "Education Loans")
-    if education_loan_division is not None:
-        education_loan_table = _parse_table(education_loan_division)
-        if education_loan_table is not None:
-            records.extend(_parse_education_loan_table(education_loan_table))
-
-    pawning_division = _find_block(api_data, "Pawning", "Pawning")
-    if pawning_division is not None:
-        pawning_table = _parse_table(pawning_division)
-        if pawning_table is not None:
-            records.extend(_parse_pawning_table(pawning_table))
-
-    return records
+    return parse(fetch(API_URL).json())

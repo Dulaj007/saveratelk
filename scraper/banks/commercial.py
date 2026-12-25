@@ -328,6 +328,10 @@ def _parse_tiered_loan_table(table, product_type: str) -> list[RateRecord]:
     return records
 
 
+# "- 3 to 4 Years". Other rows of the table belong to overdrafts and fixed loans.
+_EDUCATION_TERM_PATTERN = re.compile(r"^\W*(?:up to\s+)?\d+.*years?$", re.IGNORECASE)
+
+
 def _parse_label_rate_table(
     table, product_type: str, label_filter: "re.Pattern | None" = None
 ) -> list[RateRecord]:
@@ -424,7 +428,7 @@ def scrape() -> list[RateRecord]:
 
     education_loan_table = _find_education_loan_table(soup)
     if education_loan_table is not None:
-        records.extend(_parse_label_rate_table(education_loan_table, "education_loan"))
+        records.extend(_parse_label_rate_table(education_loan_table, "education_loan", _EDUCATION_TERM_PATTERN))
 
     other_advances_table = _find_other_advances_table(soup)
     if other_advances_table is not None:
