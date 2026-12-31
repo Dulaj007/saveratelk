@@ -54,8 +54,8 @@ export default async function AboutPage() {
             <p className="mt-2 max-w-prose leading-relaxed text-soft">
               {SITE.name} is a private project. It is not a bank and not a financial adviser, and no bank pays for its place. A
               program can misread a page, so check the rate at the bank before you sign anything. If you find a mistake, please{" "}
-              <a className="link" href={`${SITE.repo}/issues`}>
-                report it
+              <a className="link" href={SITE.author.url}>
+                tell {SITE.author.name}
               </a>
               .
             </p>
