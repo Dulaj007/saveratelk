@@ -17,10 +17,13 @@ export function Footer() {
           <a className="link" href="/api/rates?format=csv">
             All rates as a table
           </a>
-          <a className="link" href={SITE.repo}>
-            Source code
-          </a>
         </nav>
+        <p className="text-soft sm:col-span-2">
+          Developed by{" "}
+          <a className="link" href={SITE.author.url}>
+            {SITE.author.name}
+          </a>
+        </p>
       </div>
     </footer>
   );
