@@ -6,7 +6,7 @@ You type in an amount, and the site prints it as a banknote: the interest in rup
 get your money back. A program reads the public rate pages of eleven banks every morning, so nobody has to open eleven
 websites and compare percentages.
 
-![Choosing another term and amount changes the banknote and the best bank](docs/preview.webp)
+![Somebody uses the site with a mouse: another amount and term change the banknote, then come the banks, savings, loans, and the change from the dark to the bright theme](docs/film.webp)
 
 ## What it does
 
